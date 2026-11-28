@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Welches Verfahren? – Quadratische Gleichungen lösen</title>
+<link rel="stylesheet" href="../assets/kurs.css">
+<script src="../assets/uebung.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="kurs"><a href="../index.html">Mathe 9 · Schulaufgabe 1</a> · Lektion 1 · ca. 25 Minuten</p>
+  <h1>Welches Verfahren?</h1>
+  <p class="untertitel">Für quadratische Gleichungen gibt es drei Wege. Rechnen kannst du sie alle, schwierig ist die Entscheidung, welcher passt.</p>
+
+  <p class="mission"><strong>Dein Gewinn:</strong> Du schaust eine quadratische Gleichung an und weißt in fünf Sekunden, ob du die Wurzel ziehst, ausklammerst oder die Mitternachtsformel nimmst. In der Schulaufgabe sind das schnelle Punkte, die du bisher liegen lässt.</p>
+
+  <p>Nimm dir einen Zettel und rechne mit. Ohne Taschenrechner, wie in der Schulaufgabe.</p>
+
+  <h2><span class="nr">1</span>Die Falle: Wurzel ziehen, obwohl noch x übrig ist</h2>
+  <p>So sieht ein typischer Fehler aus:</p>
+  <div class="kasten warnung">
+    <ul class="rechnung">
+      <li>3a² − 27a = 0 <span class="rand">| + 27a</span></li>
+      <li>3a² = 27a <span class="rand">| : 3</span></li>
+      <li>a² = 9a <span class="rand">| √</span></li>
+      <li class="durchgestrichen">a = <span class="wurzel">√<span>9a</span></span></li>
+    </ul>
+  </div>
+  <p>Das Ergebnis enthält wieder <strong>a</strong>. Damit ist nichts gelöst, denn du weißt immer noch nicht, welche Zahl a ist. Die Wurzel ziehen darfst du nur, wenn auf der einen Seite <strong>allein das Quadrat</strong> steht (x² oder (x − 3)²) und auf der anderen <strong>nur eine Zahl</strong>.</p>
+
+  <div class="aufgabe mc" data-id="F1">
+    <p class="frage">Jonas teilt 5x² = 15x durch x und erhält x = 3. Was ist dabei schiefgegangen?</p>
+    <div class="optionen">
+      <button data-richtig>Die Lösung x = 0 fehlt, weil er durch x geteilt hat.</button>
+      <button>Nichts, x = 3 ist die einzige Lösung dieser Gleichung.</button>
+      <button>Er hätte zuerst auf beiden Seiten die Wurzel ziehen müssen.</button>
+      <button>Die Lösung x = −3 fehlt, weil Wurzeln zwei Ergebnisse haben.</button>
+    </div>
+    <p class="erklaerung">Setz x = 0 ein: 5 · 0² = 15 · 0, also 0 = 0. ✓ Auch 0 ist eine Lösung. Wer durch x teilt, verliert sie, denn durch 0 darf man nicht teilen. Deshalb gilt: <strong>nie durch x teilen, sondern x ausklammern.</strong> Und −3 passt nicht: 5 · 9 = 45, aber 15 · (−3) = −45.</p>
+  </div>
+
+  <h2><span class="nr">2</span>Drei Wege und wann du welchen nimmst</h2>
+  <p>Bring zuerst alles auf eine Seite, sodass rechts 0 steht: <span class="formel">ax² + bx + c = 0</span>. Dann schau, was <strong>fehlt</strong>:</p>
+  <div class="tabelle-scroll"><table>
+    <tr><th>Was du siehst</th><th>Weg</th><th>Beispiel</th></tr>
+    <tr><td><strong>kein x</strong>, nur x² und eine Zahl (b = 0), oder (x + d)² = Zahl</td><td><strong>Wurzel ziehen</strong>, an <strong>±</strong> denken</td><td>x² = 49 → x = ±7</td></tr>
+    <tr><td><strong>keine Zahl ohne x</strong> (c = 0)</td><td><strong>x ausklammern</strong>, dann Satz vom Nullprodukt</td><td>x(3x − 27) = 0 → x = 0 oder x = 9</td></tr>
+    <tr><td>alle drei da: x², x und eine Zahl</td><td><strong>Mitternachtsformel</strong></td><td>x² + 4x − 5 = 0 → x = 1 oder x = −5</td></tr>
+  </table></div>
+  <div class="kasten merke">
+    <span class="titel">Satz vom Nullprodukt</span>
+    <p>Ein Produkt ist genau dann 0, wenn <strong>einer der Faktoren</strong> 0 ist.<br>
+    3a(a − 9) = 0 → <strong>a = 0</strong> oder a − 9 = 0, also <strong>a = 9</strong>. L = {0; 9}</p>
+  </div>
+
+  <div class="aufgabe zuordnen" data-id="Z1" data-kategorien="Wurzel ziehen|Ausklammern|Mitternachtsformel">
+    <p class="frage">Welcher Weg passt? Nicht rechnen, nur entscheiden.</p>
+    <ul class="paare">
+      <li data-kategorie="Wurzel ziehen">x² − 49 = 0</li>
+      <li data-kategorie="Wurzel ziehen">4x² = 9</li>
+      <li data-kategorie="Wurzel ziehen">(x − 3)² = 5</li>
+      <li data-kategorie="Ausklammern">3a² − 27a = 0</li>
+      <li data-kategorie="Ausklammern">5x² = 15x</li>
+      <li data-kategorie="Ausklammern">−2x² + 7x = 0</li>
+      <li data-kategorie="Mitternachtsformel">x² + 4x − 5 = 0</li>
+      <li data-kategorie="Mitternachtsformel">2t² − 4t − 6 = 0</li>
+      <li data-kategorie="Mitternachtsformel">x² = 3x + 10</li>
+    </ul>
+    <p class="erklaerung">Bei 5x² = 15x und x² = 3x + 10 erst alles auf eine Seite bringen: 5x² − 15x = 0 (keine Zahl → ausklammern) und x² − 3x − 10 = 0 (alles da → Formel). Bei (x − 3)² = 5 steht das Quadrat schon allein: x − 3 = ±√5.</p>
+  </div>
+
+  <h2><span class="nr">3</span>Ausklammern</h2>
+  <p>Klammere so viel wie möglich aus, dann ist der Rest einfach. Schreib die Lösungsmenge so: <code>L = {0; 9}</code>. Die Reihenfolge ist egal.</p>
+  <div class="aufgabe eingabe" data-id="A1" data-loesung="L = {0; 4}" data-muster="^[^\d−-]*(0[^\d−-]+4|4[^\d−-]+0)[^\d−-]*$">
+    <p class="frage">6x² − 24x = 0</p>
+    <p class="erklaerung">6x(x − 4) = 0 → x = 0 oder x = 4. <strong>L = {0; 4}</strong></p>
+  </div>
+  <div class="aufgabe eingabe" data-id="A2" data-loesung="L = {0; 3,5}" data-muster="^[^\d−-]*(0[^\d−-]+(3[,.]5|7\s*/\s*2)|(3[,.]5|7\s*/\s*2)[^\d−-]+0)[^\d−-]*$">
+    <p class="frage">−2x² + 7x = 0</p>
+    <p class="erklaerung">x(−2x + 7) = 0 → x = 0 oder −2x + 7 = 0, also 2x = 7, x = 3,5. <strong>L = {0; 3,5}</strong> (oder 7/2).</p>
+  </div>
+
+  <h2><span class="nr">4</span>Mitternachtsformel</h2>
+  <p>Für <span class="formel">ax² + bx + c = 0</span> gilt (Skript 2.5):</p>
+  <p class="formel-block">x<sub>1,2</sub> = <span class="bruch"><span>−b ± <span class="wurzel">√<span>b² − 4ac</span></span></span><span>2a</span></span></p>
+  <p>Der Teil unter der Wurzel heißt <strong>Diskriminante</strong> D = b² − 4ac. Rechne ihn immer <strong>zuerst</strong> aus. Das spart Fehler und sagt dir, wie viele Lösungen es gibt (Teil 5).</p>
+  <div class="kasten">
+    <span class="titel">Beispiel</span>
+    <p class="formel-block">x² + 4x − 5 = 0</p>
+    <ul class="rechnung">
+      <li>a = 1, b = 4, <strong>c = −5</strong> (das Minus gehört dazu!)</li>
+      <li>D = 4² − 4 · 1 · (−5) = 16 + 20 = 36</li>
+      <li>x<sub>1,2</sub> = <span class="bruch"><span>−4 ± 6</span><span>2</span></span> → x<sub>1</sub> = <span class="bruch"><span>2</span><span>2</span></span> = 1, x<sub>2</sub> = <span class="bruch"><span>−10</span><span>2</span></span> = −5</li>
+      <li>L = {−5; 1}</li>
+    </ul>
+  </div>
+
+  <p>Erst eine Gleichung mit lauter positiven Zahlen:</p>
+  <div class="kasten"><p class="formel-block">3x² + 12x + 9 = 0</p></div>
+  <div class="aufgabe eingabe" data-id="M1" data-loesung="36" data-muster="^\D*36\D*$">
+    <p class="frage">Schritt 1: Berechne die Diskriminante D.</p>
+    <p class="erklaerung">a = 3, b = 12, c = 9: D = 144 − 4 · 3 · 9 = 144 − 108 = <strong>36</strong>.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="M2" data-loesung="L = {−3; −1}" data-muster="^[^\d−-]*([−-]\s*1[^\d−-]+[−-]\s*3|[−-]\s*3[^\d−-]+[−-]\s*1)[^\d−-]*$">
+    <p class="frage">Schritt 2: Gib die Lösungsmenge an.</p>
+    <p class="erklaerung">x = (−12 ± 6) : 6 → x<sub>1</sub> = −6 : 6 = −1, x<sub>2</sub> = −18 : 6 = −3. <strong>L = {−3; −1}</strong>. Schneller: Erst durch 3 teilen, dann x² + 4x + 3 = 0.</p>
+  </div>
+
+  <p>Jetzt mit negativem a. Hier passieren die meisten Vorzeichenfehler.</p>
+  <div class="kasten"><p class="formel-block">−x² + 2x + 8 = 0</p></div>
+  <div class="aufgabe mc" data-id="M3">
+    <p class="frage">Welche Werte setzt du in die Formel ein?</p>
+    <div class="optionen">
+      <button data-richtig>a = −1, b = 2, c = 8</button>
+      <button>a = 1, b = 2, c = 8</button>
+      <button>a = −1, b = −2, c = 8</button>
+      <button>a = 0, b = 2, c = 8</button>
+    </div>
+    <p class="erklaerung">Vor x² steht ein Minus, also a = −1. Die 1 schreibt man nur nicht hin.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="M4" data-loesung="L = {−2; 4}" data-muster="^[^\d−-]*([−-]\s*2[^\d−-]+\+?\s*4|\+?\s*4[^\d−-]+[−-]\s*2)[^\d−-]*$">
+    <p class="frage">Gib die Lösungsmenge an.</p>
+    <p class="erklaerung">D = 2² − 4 · (−1) · 8 = 4 + 32 = 36. x = (−2 ± 6) : (−2) → x<sub>1</sub> = 4 : (−2) = −2, x<sub>2</sub> = −8 : (−2) = 4. <strong>L = {−2; 4}</strong>. Achtung: Der Nenner 2a ist hier −2.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="M5" data-loesung="L = {−2; 5}" data-muster="^[^\d−-]*([−-]\s*2[^\d−-]+\+?\s*5|\+?\s*5[^\d−-]+[−-]\s*2)[^\d−-]*$">
+    <p class="frage">x² = 3x + 10. Erst umstellen, dann lösen.</p>
+    <p class="erklaerung">x² − 3x − 10 = 0, also a = 1, b = −3, c = −10. D = 9 + 40 = 49. x = (3 ± 7) : 2 → 5 oder −2. <strong>L = {−2; 5}</strong>.</p>
+  </div>
+
+  <h2><span class="nr">5</span>Wie viele Lösungen? Die Diskriminante verrät es</h2>
+  <div class="tabelle-scroll"><table>
+    <tr><th>D</th><th>Lösungen</th><th>Warum</th></tr>
+    <tr><td>D &gt; 0</td><td>zwei</td><td>+√D und −√D geben zwei verschiedene Werte</td></tr>
+    <tr><td>D = 0</td><td>eine: x = <span class="bruch"><span>−b</span><span>2a</span></span></td><td>± 0 ändert nichts</td></tr>
+    <tr><td>D &lt; 0</td><td>keine, L = { }</td><td>aus negativen Zahlen gibt es keine Wurzel</td></tr>
+  </table></div>
+  <div class="aufgabe zuordnen" data-id="Z2" data-kategorien="keine|eine|zwei">
+    <p class="frage">Berechne nur D und entscheide, wie viele Lösungen es gibt.</p>
+    <ul class="paare">
+      <li data-kategorie="keine">3x² − x + 5 = 0</li>
+      <li data-kategorie="eine">x² − 6x + 9 = 0</li>
+      <li data-kategorie="zwei">x² + 2x − 1 = 0</li>
+      <li data-kategorie="keine">2x² + 3 = 0</li>
+      <li data-kategorie="eine">x² + 4x + 4 = 0</li>
+      <li data-kategorie="zwei">−x² + 5x − 1 = 0</li>
+    </ul>
+    <p class="erklaerung">D der Reihe nach: 1 − 60 = −59; 36 − 36 = 0; 4 + 4 = 8; 0 − 24 = −24; 16 − 16 = 0; 25 − 4 = 21. Bei 2x² + 3 = 0 geht es auch ohne Formel: 2x² = −3, und ein Quadrat ist nie negativ.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="D1" data-loesung="L = {3}" data-muster="^[^\d−-]*3[^\d−-]*$">
+    <p class="frage">Gib die Lösungsmenge von x² − 6x + 9 = 0 an.</p>
+    <p class="erklaerung">D = 0, also x = −(−6) : 2 = 3. <strong>L = {3}</strong>. Mit binomischer Formel geht es auch: (x − 3)² = 0.</p>
+  </div>
+
+  <h2><span class="nr">6</span>Gemischt: Wähle selbst</h2>
+  <p>Jetzt ohne Hinweis, welcher Weg passt. Erst entscheiden, dann rechnen. Gibt es keine Lösung, schreib <code>L = { }</code> oder „keine“. Brüche darfst du als <code>5/7</code> schreiben. Tipp nur die Lösungsmenge ein, ohne x<sub>1</sub> und x<sub>2</sub>.</p>
+  <div class="aufgabe eingabe" data-id="X1" data-loesung="L = {−5/7; 5/7}" data-muster="^[^\d−-]*(±\s*5\s*/\s*7|[−-]\s*5\s*/\s*7[^\d−-]+\+?\s*5\s*/\s*7|\+?\s*5\s*/\s*7[^\d−-]+[−-]\s*5\s*/\s*7)[^\d−-]*$">
+    <p class="frage">x² − <span class="bruch"><span>25</span><span>49</span></span> = 0</p>
+    <p class="erklaerung">Wurzel ziehen: x² = 25/49 → x = ±5/7. <strong>L = {−5/7; 5/7}</strong></p>
+  </div>
+  <div class="aufgabe eingabe" data-id="X2" data-loesung="L = {−3; 0}" data-muster="^[^\d−-]*([−-]\s*3[^\d−-]+0|0[^\d−-]+[−-]\s*3)[^\d−-]*$">
+    <p class="frage">7x² + 21x = 0</p>
+    <p class="erklaerung">Ausklammern: 7x(x + 3) = 0 → x = 0 oder x = −3. <strong>L = {−3; 0}</strong></p>
+  </div>
+  <div class="aufgabe eingabe" data-id="X3" data-loesung="L = {−5; 1}" data-muster="^[^\d−-]*([−-]\s*5[^\d−-]+\+?\s*1|\+?\s*1[^\d−-]+[−-]\s*5)[^\d−-]*$">
+    <p class="frage">(x + 2)² = 9</p>
+    <p class="erklaerung">Wurzel ziehen, das Quadrat steht schon allein: x + 2 = 3 oder x + 2 = −3 → x = 1 oder x = −5. <strong>L = {−5; 1}</strong>. Ausmultiplizieren und Formel geht auch, ist aber länger.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="X4" data-loesung="L = {−0,5; 2}" data-muster="^[^\d−-]*([−-]\s*(0[,.]5|1\s*/\s*2)[^\d−-]+\+?\s*2|\+?\s*2[^\d−-]+[−-]\s*(0[,.]5|1\s*/\s*2))[^\d−-]*$">
+    <p class="frage">2x² − 3x − 2 = 0</p>
+    <p class="erklaerung">Formel: D = 9 + 16 = 25. x = (3 ± 5) : 4 → 2 oder −0,5. <strong>L = {−0,5; 2}</strong></p>
+  </div>
+  <div class="aufgabe eingabe" data-id="X5" data-loesung="L = { }" data-muster="^\s*(L\s*=\s*)?(\{\s*\}|∅|leer.*|keine.*|es gibt keine.*)\s*$">
+    <p class="frage">x² + 9 = 0</p>
+    <p class="erklaerung">x² = −9, und ein Quadrat ist nie negativ. <strong>L = { }</strong></p>
+  </div>
+  <div class="aufgabe eingabe" data-id="X6" data-loesung="L = {2,5}" data-muster="^[^\d−-]*(2[,.]5|5\s*/\s*2)[^\d−-]*$">
+    <p class="frage">4x² − 20x + 25 = 0</p>
+    <p class="erklaerung">Formel: D = 400 − 400 = 0, also genau eine Lösung: x = 20 : 8 = 2,5. Oder binomisch: (2x − 5)² = 0. <strong>L = {2,5}</strong></p>
+  </div>
+
+  <h2><span class="nr">7</span>In eigenen Worten</h2>
+  <div class="aufgabe selbst" data-id="S1" data-mindestens="3">
+    <p class="frage">Erkläre in drei bis vier Sätzen, wie du bei einer quadratischen Gleichung den Weg wählst. Prüf dann jeden Punkt und hake ihn ab.</p>
+    <ul class="kernpunkte">
+      <li>Zuerst alles auf eine Seite bringen (rechts steht 0).</li>
+      <li>Kein x, nur x² und eine Zahl: Wurzel ziehen, mit ±.</li>
+      <li>Keine Zahl ohne x: x ausklammern, nicht durch x teilen (sonst fehlt x = 0).</li>
+      <li>Sonst Mitternachtsformel, und D zuerst ausrechnen.</li>
+    </ul>
+  </div>
+
+  <div class="kasten">
+    <span class="titel">Merkzettel</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li>Alles auf eine Seite: ax² + bx + c = 0.</li>
+      <li>b = 0 → Wurzel ziehen, <strong>±</strong>. Negativ unter der Wurzel → L = { }.</li>
+      <li>c = 0 → <strong>ausklammern</strong>, eine Lösung ist immer 0.</li>
+      <li>Sonst <strong>Mitternachtsformel</strong>: a, b, c mit Vorzeichen, D zuerst.</li>
+      <li>Nie die Wurzel ziehen, wenn danach noch x unter der Wurzel steht.</li>
+      <li>In der Schulaufgabe immer den Rechenweg und am Ende L = {…}.</li>
+    </ol>
+  </div>
+
+  <p class="klein"><strong>Zum Nachlesen:</strong> dein Skript, Abschnitt 2.5 „Die Mitternachtsformel“ und „Untersuchung der Mitternachtsformel“, und im Schulbuch (Lambacher Schweizer 9) das Kapitel 2 zu quadratischen Gleichungen. Was die Schulaufgabe prüfen darf, steht im <a href="https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik">LehrplanPLUS Mathematik 9</a>.</p>
+
+  <div id="fortschritt"></div>
+
+  <div class="weiter">
+    <p><strong>Etwas unklar?</strong> Frag nach! Schreib deine Frage auf und gib sie deinen Eltern. Sie können sie an Claude weitergeben, und du bekommst eine Erklärung oder eine passende Übung.</p>
+  </div>
+</main>
+</body>
+</html>

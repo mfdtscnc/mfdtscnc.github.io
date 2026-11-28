@@ -11,7 +11,33 @@
   .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
   .zwei ul, .liste-eng { margin: .3rem 0; padding-left: 1.1rem; }
   .zwei li, .liste-eng li { margin: .15rem 0; }
+  .check { list-style: none; padding-left: .2rem; }
   @media (max-width: 560px) { .zwei { grid-template-columns: 1fr; } }
+
+  /* Druckversion: A4, zwei Seiten, jeder Abschnitt als Kasten */
+  @page { size: A4; margin: 12mm 13mm 13mm; }
+  @media print {
+    body { font-size: 9.6pt; line-height: 1.34; }
+    .kurs { font-size: 7.5pt; }
+    h1 { font-size: 19pt; margin: .1rem 0 .1rem; }
+    .untertitel { font-size: 9pt; margin: 0 0 .5rem; }
+    .untertitel a { text-decoration: none; }
+    h2 { font-family: var(--sans); font-size: 10.5pt; text-transform: uppercase; letter-spacing: .06em;
+         color: var(--akzent); border-top: 0; border-bottom: 1.5px solid var(--akzent); padding: 0 0 1px; margin: .75rem 0 .3rem; }
+    th { font-size: 7.5pt; }
+    td > th, tr > th:first-child { white-space: nowrap; }
+    .check li { margin: .12rem 0; }
+    p { margin: .2rem 0; }
+    table { font-size: 9.2pt; margin: .2rem 0; }
+    th, td { padding: .18rem .4rem; }
+    .liste-eng, .zwei ul { margin: .1rem 0; }
+    .zwei li, .liste-eng li { margin: .05rem 0; }
+    .zwei { gap: 0 1rem; }
+    .abschnitt { break-inside: avoid; }
+    .seitenwechsel { break-before: page; }
+    .quelle { font-size: 7.5pt; margin-top: .6rem; }
+    .quelle a { text-decoration: none; }
+  }
 </style>
 </head>
 <body>
@@ -20,6 +46,7 @@
   <h1>Satzbausteine für spannende Geschichten</h1>
   <p class="untertitel">Zum Ausdrucken. Geübt in <a href="../lessons/0001-der-anfang-wer-wo-wann.html">Lektion 1</a> und den folgenden Lektionen.</p>
 
+  <div class="abschnitt">
   <h2>Der Bauplan</h2>
   <table>
     <tr><th>Teil</th><th>Was hinein gehört</th><th>Länge</th></tr>
@@ -29,7 +56,9 @@
     <tr><td><strong>Schluss</strong><br>Ausgang</td><td>alles wird erklärt, wie fühlen sich die Figuren jetzt? Ein abrundender letzter Satz.</td><td>kurz</td></tr>
   </table>
   <p><strong>Immer:</strong> Präteritum (<em>war, rannte, zitterte</em>). Was <em>vorher</em> passiert war: Plusquamperfekt (<em>hatte vergessen, war gegangen</em>).</p>
+  </div>
 
+  <div class="abschnitt">
   <h2>Einleitung</h2>
   <ul class="liste-eng">
     <li>Es war ein(e) <em>stürmische Herbstnacht / heißer Sommertag / kalter Abend im Januar</em> …</li>
@@ -44,7 +73,9 @@
     <li>Dass sie diesen Ausflug bald bereuen <strong>würden</strong>, wussten sie noch nicht.</li>
     <li>Hätte ich gewusst, was mich erwartete, wäre ich zu Hause geblieben.</li>
   </ul>
+  </div>
 
+  <div class="abschnitt">
   <h2>Satzanfänge, die verbinden</h2>
   <div class="zwei">
     <div><p><strong>Zeit, ruhig</strong></p><ul>
@@ -53,7 +84,9 @@
       <li>Plötzlich …</li><li>Auf einmal …</li><li>Da …</li><li>Mit einem Ruck …</li><li>Ohne Vorwarnung …</li><li>Im selben Augenblick …</li></ul></div>
   </div>
   <p>Auch mal mit dem Ort oder dem Gefühl anfangen: <em>Hinter dem Heuballen …</em> · <em>Vor Angst …</em> · <em>Je näher die Gestalt kam, desto lauter …</em></p>
+  </div>
 
+  <div class="abschnitt">
   <h2>Wörtliche Rede</h2>
   <table>
     <tr><th>Begleitsatz vorne</th><td>Wolle rief: „Alle zu mir!“</td></tr>
@@ -61,7 +94,9 @@
     <tr><th>Begleitsatz in der Mitte</th><td>„Bleib ruhig“, dachte sie, „das ist nur der Wind.“</td></tr>
   </table>
   <p><strong>Statt <em>sagte</em>:</strong> flüsterte · hauchte · schrie · rief · stammelte · keuchte · murmelte · kreischte · zischte · seufzte · jammerte · stotterte</p>
+  </div>
 
+  <div class="abschnitt">
   <h2>Gefühle zeigen statt nennen</h2>
   <div class="zwei">
     <div><p><strong>Körper, Mimik, Gestik</strong></p><ul>
@@ -70,11 +105,15 @@
       <li>Ihm rutschte das Herz in die Hose.</li><li>Ihr stockte der Atem.</li><li>Er war starr vor Schreck.</li><li>Ihm standen die Haare zu Berge.</li><li>Sie traute ihren Augen nicht.</li><li>Ihm fiel ein Stein vom Herzen. (Erleichterung)</li></ul></div>
   </div>
   <p><strong>Innerer Monolog</strong> (Gedanken in Ich-Form): „Was war das? Ist da jemand? Bleib ruhig, Wolle!“, dachte sie.</p>
+  </div>
 
+  <div class="abschnitt">
   <h2>Geräusche und treffende Verben</h2>
   <p>knarren · quietschen · knacken · rascheln · heulen · prasseln · poltern · trommeln · tropfen<br>
   schleichen · huschen · stolpern · kauern · sich ducken · sich verkriechen · erstarren · zusammenzucken · aufschrecken</p>
+  </div>
 
+  <div class="abschnitt">
   <h2>Schluss</h2>
   <ul class="liste-eng">
     <li>Erleichtert atmeten alle auf.</li>
@@ -82,6 +121,24 @@
     <li>Kurz darauf lagen alle wieder im warmen Heu und schliefen ein.</li>
     <li>Offenes Ende: Doch was kratzte da am Fenster …?</li>
   </ul>
+  </div>
+
+  <div class="abschnitt">
+  <h2>Checkliste vor dem Abgeben</h2>
+  <ul class="liste-eng check">
+    <li>☐ Überschrift, die neugierig macht und nichts verrät</li>
+    <li>☐ Einleitung: wann, wo, wer (alle mit Namen), was – und eine Vorausdeutung</li>
+    <li>☐ Jedes Bild kommt vor, in der richtigen Reihenfolge, mit 4–5 Sätzen pro Bild</li>
+    <li>☐ Auch erzählt, was <em>zwischen</em> den Bildern passiert</li>
+    <li>☐ Höhepunkt in Zeitlupe: Schritt für Schritt, was sie sehen, hören, fühlen, denken</li>
+    <li>☐ Mindestens dreimal wörtliche Rede, mit „…“, Komma und Doppelpunkt richtig</li>
+    <li>☐ Gefühle gezeigt (Körper, Mimik, Redewendung), nicht nur „Er hatte Angst.“</li>
+    <li>☐ Satzanfänge wechseln, „plötzlich“ höchstens einmal</li>
+    <li>☐ Schluss: alles erklärt, ein abrundender letzter Satz</li>
+    <li>☐ Alles im Präteritum? Jedes Verb noch einmal prüfen: <em>zitterten</em>, nicht <em>haben gezittert</em></li>
+    <li>☐ Großschreibung von Nomen (die Angst, das Tor), Punkt am Satzende</li>
+  </ul>
+  </div>
 
   <p class="quelle">Zusammengestellt aus deinen Arbeitsblättern „Erzählen“, „Spannend zu Bildern erzählen“, „Gruselig gut erzählt?“ (Checkliste und Text A) und LehrplanPLUS Deutsch 5/6, <a href="https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/deutsch#197431">Lernbereich 3.2</a>.</p>
 </main>

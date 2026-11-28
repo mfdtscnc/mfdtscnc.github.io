@@ -56,6 +56,9 @@
  *     <ul class="kernpunkte"><li>…</li><li>…</li><li>…</li></ul>
  *   </div>
  *   Richtig, wenn alle Kernpunkte abgehakt sind (bzw. mindestens data-mindestens).
+ *   Mit data-text-senden geht der geschriebene Text nach dem Auswerten mit in den
+ *   Rückkanal (Feld „texte“, Spalte texte_json), egal ob richtig oder nicht. Nur für
+ *   Aufgaben, bei denen der Elternteil das ausdrücklich will (Erzählen, seit 28.11.2026).
  *
  * 7) Energiestufenmodell bauen: Elektronen mit + und − auf die Stufen setzen.
  *   <div class="aufgabe stufen" data-id="E1" data-loesung="2,8,1" data-stufen="4">
@@ -73,7 +76,7 @@
  * alle Aufgaben bearbeitet sind, sonst per Knopf „Ergebnis senden“. Eine Sitzung läuft
  * vom ersten Öffnen bis „Von vorn anfangen“ (auch über Neuladen hinweg, siehe
  * Zwischenstand); erneutes Senden überschreibt dieselbe Zeile. Keine Namen, und
- * Freitexte aus „Selbst erklären“ werden nicht gesendet. Leere URL = nur kopieren.
+ * Freitexte aus „Selbst erklären“ werden nur bei data-text-senden gesendet. Leere URL = nur kopieren.
  *
  * Zwischenstand: Die Seite merkt sich den Stand im localStorage des Geräts
  * (Schlüssel "uebung:" + Pfad der Seite), damit nach Schließen oder Neuladen nichts
@@ -715,6 +718,7 @@
       const notiz = "geschrieben: „" + feld.value.trim().replace(/\s+/g, " ").slice(0, 160) + "“";
       const nichtAbgehakt = fehlt.length ? "nicht abgehakt: " + fehlt.join(" / ") : "";
       // Der Freitext bleibt auf dem Gerät (nur beim Kopieren dabei), gesendet wird nur, was fehlte.
+      // Ausnahme data-text-senden: dann holt nutzlast() den Text aus dem Feld (auch nach Neuladen).
       erfasse(aufgabe.dataset.id, ok, ok ? "" : notiz + (nichtAbgehakt ? "; " + nichtAbgehakt : ""), ok ? "" : nichtAbgehakt);
       merke();
     });
@@ -849,6 +853,12 @@
       if (e.ok) richtig++;
       else fehler.push({ id, notiz: e.senden.slice(0, 500) });
     });
+    const texte = [];
+    document.querySelectorAll(".aufgabe.selbst[data-text-senden]").forEach((a) => {
+      const feld = a.querySelector("textarea");
+      const text = feld ? feld.value.trim() : "";
+      if (text && ergebnisse.has(a.dataset.id)) texte.push({ id: a.dataset.id, text: text.slice(0, 8000) });
+    });
     return {
       version: 1,
       sitzung,
@@ -860,6 +870,7 @@
       bearbeitet: ergebnisse.size,
       fehler,
       aufgaben,
+      texte,
     };
   }
 

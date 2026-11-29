@@ -90,6 +90,14 @@
  *   Optional data-zeichen="„|“|:|,|.|!|?" (Auswahl in der Leiste). Satzzeichen, die nicht
  *   geübt werden, schreibt man einfach normal in den Text.
  *
+ * Abkürzung (seit Mathe 9 Lektion 2): Kasten, der erscheint, wenn alle Aufgaben in
+ *    data-wenn beim ersten Versuch richtig sind. „Überspringen“ nimmt die noch offenen
+ *    Aufgaben aus data-ueberspringt aus der Zählung (gesamt sinkt, sie fehlen in
+ *    "aufgaben") und scrollt zu data-ziel. Rechnet sie eine davon doch, zählt sie wieder.
+ *   <div class="abkuerzung" data-wenn="Q1,Q2" data-ueberspringt="Q3,Q4,Q5" data-ziel="teil4">
+ *     Optionaler Text (HTML) für den Kasten.
+ *   </div>
+ *
  * Fortschritt: <div id="fortschritt"></div> irgendwo auf der Seite zeigt den Stand
  * und bietet „Ergebnis kopieren“ an (zum Einfügen in den Chat mit Claude).
  *
@@ -120,13 +128,17 @@
 
   const ergebnisse = new Map(); // id -> { ok: bool, notiz: string, senden: string }
   let aufgabenZahl = 0;
+  const uebersprungen = new Set(); // per Abkürzung übersprungene Aufgaben (zählen nicht mit)
+  function sollZahl() { return aufgabenZahl - uebersprungen.size; }
 
   // notizSenden: was in den Rückkanal geht, falls es sich von der Notiz zum Kopieren unterscheidet.
   function erfasse(id, ok, notiz, notizSenden) {
     if (!ergebnisse.has(id)) {
+      if (uebersprungen.delete(id)) zeigeUebersprungen(); // doch gerechnet: zählt wieder mit
       ergebnisse.set(id, { ok, notiz: notiz || "", senden: notizSenden != null ? notizSenden : notiz || "" });
       rueckkanalGeaendert();
     }
+    pruefeAbkuerzungen();
     zeigeFortschritt();
     merke();
   }
@@ -199,7 +211,8 @@
     }
     laedt = false;
     if (geladen) zeigeZwischenstandHinweis();
-    const allesFertig = aufgabenZahl > 0 && ergebnisse.size >= aufgabenZahl;
+    pruefeAbkuerzungen();
+    const allesFertig = aufgabenZahl > 0 && ergebnisse.size >= sollZahl();
     if (RUECKKANAL_URL && allesFertig && fertigGesendet) setzeSendeStatus("ok", "Gesendet ✓");
     else if (allesFertig) rueckkanalGeaendert(); // fertig, aber noch nicht angekommen: jetzt senden
     zeigeFortschritt();
@@ -1053,8 +1066,9 @@
     const ok = Array.from(ergebnisse.values()).filter((e) => e.ok).length;
     const zeilen = [
       document.title + " (" + new Date().toLocaleDateString("de-DE") + ")",
-      "Beim ersten Versuch richtig: " + ok + " von " + aufgabenZahl +
-        (ergebnisse.size < aufgabenZahl ? " (bearbeitet: " + ergebnisse.size + ")" : ""),
+      "Beim ersten Versuch richtig: " + ok + " von " + sollZahl() +
+        (uebersprungen.size ? " (übersprungen: " + Array.from(uebersprungen).join(", ") + ")" : "") +
+        (ergebnisse.size < sollZahl() ? " (bearbeitet: " + ergebnisse.size + ")" : ""),
     ];
     ergebnisse.forEach((e, id) => { if (!e.ok) zeilen.push("✗ " + id + ": " + e.notiz); });
     return zeilen.join("\n");
@@ -1064,7 +1078,7 @@
     const box = document.getElementById("fortschritt");
     if (!box) return;
     const ok = Array.from(ergebnisse.values()).filter((e) => e.ok).length;
-    box.querySelector(".zahl").textContent = ok + " / " + aufgabenZahl;
+    box.querySelector(".zahl").textContent = ok + " / " + sollZahl();
     let fertig = "Alles bearbeitet! Kopiere dein Ergebnis und zeig es deinen Eltern oder füge es im Chat mit Claude ein.";
     if (RUECKKANAL_URL) {
       if (sendeStatus === "ok") fertig = "Alles bearbeitet! Dein Ergebnis wurde an deine Eltern geschickt.";
@@ -1072,8 +1086,8 @@
       else fertig = "Alles bearbeitet! Dein Ergebnis wird an deine Eltern geschickt …";
     }
     box.querySelector(".stand").textContent =
-      ergebnisse.size < aufgabenZahl
-        ? "Noch " + (aufgabenZahl - ergebnisse.size) + " Aufgaben offen."
+      ergebnisse.size < sollZahl()
+        ? "Noch " + (sollZahl() - ergebnisse.size) + " Aufgaben offen."
         : fertig;
   }
 
@@ -1088,7 +1102,7 @@
 
   function rueckkanalGeaendert() {
     if (!RUECKKANAL_URL) return;
-    if (schonGesendet || ergebnisse.size >= aufgabenZahl) {
+    if (schonGesendet || ergebnisse.size >= sollZahl()) {
       clearTimeout(senderTimer);
       senderTimer = setTimeout(senden, 1200); // kurz warten, falls gleich noch etwas kommt
       setzeSendeStatus("sendet", "Wird gesendet …");
@@ -1116,7 +1130,7 @@
       pfad: location.pathname,
       titel: document.title.slice(0, 300),
       richtig,
-      gesamt: aufgabenZahl,
+      gesamt: sollZahl(), // ohne übersprungene; die fehlen dann einfach in "aufgaben"
       bearbeitet: ergebnisse.size,
       fehler,
       aufgaben,
@@ -1202,6 +1216,66 @@
     zeigeFortschritt();
   }
 
+  /* ---------- Abkürzung: wer die ersten Aufgaben kann, darf den Rest überspringen ---------- */
+  const abkuerzungen = [];
+
+  function initAbkuerzung(box, i) {
+    const wenn = (box.dataset.wenn || "").split(",").map((x) => x.trim()).filter(Boolean);
+    const spring = (box.dataset.ueberspringt || "").split(",").map((x) => x.trim()).filter(Boolean);
+    if (!wenn.length || !spring.length) return;
+    box.dataset.id = box.dataset.id || "_abk" + (i + 1);
+    box.dataset.fp = fingerabdruck(box.dataset.wenn + "|" + box.dataset.ueberspringt);
+    const ziel = box.dataset.ziel ? document.getElementById(box.dataset.ziel) : null;
+    const text = box.innerHTML.trim();
+    box.innerHTML = "";
+    box.hidden = true;
+    const p = el("p");
+    p.innerHTML = text || (wenn.join(" und ") + " beim ersten Versuch richtig. Du darfst " + spring.join(", ") + " überspringen.");
+    const los = el("button", "pruefen", "Überspringen" + (ziel ? " und weiter" : ""));
+    los.type = "button";
+    const zurueck = el("button", "pruefen", "Doch alle rechnen");
+    zurueck.type = "button";
+    const info = el("p", "klein", "");
+    box.append(p, los, zurueck, info);
+    const a = { box, wenn, spring, gesprungen: false, los, zurueck, info, p };
+    abkuerzungen.push(a);
+    los.addEventListener("click", () => {
+      a.gesprungen = true;
+      pruefeAbkuerzungen();
+      rueckkanalGeaendert();
+      zeigeFortschritt();
+      merke();
+      if (ziel) ziel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    zurueck.addEventListener("click", () => {
+      a.gesprungen = false;
+      pruefeAbkuerzungen();
+      zeigeFortschritt();
+      merke();
+    });
+    registriere(box, () => (a.gesprungen ? { gesprungen: true } : null), (st) => { a.gesprungen = !!st.gesprungen; });
+  }
+
+  function pruefeAbkuerzungen() {
+    uebersprungen.clear();
+    abkuerzungen.forEach((a) => {
+      const erlaubt = a.wenn.every((id) => ergebnisse.has(id) && ergebnisse.get(id).ok);
+      const offen = a.spring.filter((id) => !ergebnisse.has(id));
+      if (!erlaubt) a.gesprungen = false;
+      if (a.gesprungen) offen.forEach((id) => uebersprungen.add(id));
+      a.box.hidden = !erlaubt || (!a.gesprungen && !offen.length);
+      a.p.hidden = a.gesprungen;
+      a.los.hidden = a.gesprungen;
+      a.zurueck.hidden = !a.gesprungen;
+      a.info.textContent = a.gesprungen ? "Übersprungen: " + offen.join(", ") + ". Du kannst sie trotzdem noch rechnen." : "";
+    });
+    zeigeUebersprungen();
+  }
+
+  function zeigeUebersprungen() {
+    document.querySelectorAll(".aufgabe").forEach((x) => x.classList.toggle("uebersprungen", uebersprungen.has(x.dataset.id)));
+  }
+
   function start() {
     const aufgaben = document.querySelectorAll(".aufgabe");
     aufgaben.forEach((a, i) => {
@@ -1219,6 +1293,7 @@
       else if (a.classList.contains("papier")) initPapier(a);
     });
     aufgabenZahl = aufgaben.length;
+    document.querySelectorAll(".abkuerzung").forEach(initAbkuerzung);
     initFortschritt();
     wiederherstellen();
   }

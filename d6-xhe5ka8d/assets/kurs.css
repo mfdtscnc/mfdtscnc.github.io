@@ -306,7 +306,7 @@ details.abruf[open] summary { margin-bottom: .4rem; }
   }
   body { background: #fff; color: #000; font-size: 11pt; }
   main { max-width: none; padding: 0; }
-  .pruefen, #fortschritt, .nicht-drucken { display: none !important; }
+  .pruefen, #fortschritt, .abkuerzung, .nicht-drucken { display: none !important; }
   .kasten, .aufgabe { break-inside: avoid; }
   a { color: #000; }
   h2 { break-after: avoid; }
@@ -347,3 +347,10 @@ details.abruf[open] summary { margin-bottom: .4rem; }
 .aufgabe-text { list-style: none; padding: 0; margin: .4rem 0; }
 .aufgabe-text li { margin: .35rem 0; padding-left: 1.6rem; text-indent: -1.6rem; }
 .aufgabe-text li b { display: inline-block; width: 1.6rem; text-indent: 0; }
+
+/* Abkürzung (uebung.js): Kasten nach den Einstiegsaufgaben, übersprungene Aufgaben blass */
+.abkuerzung { background: var(--info-bg); border-radius: 8px; padding: .8rem 1rem; margin: 1.2rem 0; font-family: var(--sans); font-size: .95rem; }
+.abkuerzung[hidden] { display: none; }
+.abkuerzung p { margin: 0 0 .6rem; }
+.abkuerzung p.klein { margin: .5rem 0 0; }
+.aufgabe.uebersprungen { opacity: .45; }

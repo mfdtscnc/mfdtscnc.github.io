@@ -73,7 +73,7 @@
   </div>
 
   <h2><span class="nr">3</span>Fünf Funktionen, fünf Fallen</h2>
-  <p>Rechne jede Funktion mit allen vier Schritten auf dem Blatt und mach die Probe mit x = 0. Gib dann den Scheitel ein, z. B. <code>S(−1|4)</code>. Kommazahlen mit Komma.</p>
+  <p>Rechne jede Funktion mit allen vier Schritten auf dem Blatt und mach die Probe mit x = 0. Gib dann den Scheitel ein, z. B. <code>S(−1|4)</code>. Kommazahlen mit Komma. Hast du Q1 und Q2 beide richtig, darfst du den Rest von Teil 3 überspringen.</p>
 
   <div class="aufgabe eingabe" data-id="Q1" data-loesung="S(−2 | −5)" data-muster="^[^\d−-]*[−-]\s*2[^\d−-]+[−-]\s*5[^\d]*$">
     <p class="frage">f(x) = 3x² + 12x + 7 <span class="klein">(Die 7 ist nicht durch 3 teilbar. Lass sie als Bruch stehen.)</span></p>
@@ -83,6 +83,10 @@
   <div class="aufgabe eingabe" data-id="Q2" data-loesung="S(3 | 8)" data-muster="^[^\d−-]*\+?\s*3[^\d−-]+\+?\s*8[^\d]*$">
     <p class="frage">f(x) = −2x² + 12x − 10</p>
     <p class="erklaerung">−2[x² − 6x + 5] = −2[(x − 3)² − 9 + 5] = −2[(x − 3)² − 4] = −2(x − 3)² + 8. <strong>S(3 | 8)</strong>. Innen wird aus +12x durch (−2) ein −6x und aus −10 ein +5. Probe: −2 · 9 + 8 = −10 ✓</p>
+  </div>
+
+  <div class="abkuerzung" data-wenn="Q1,Q2" data-ueberspringt="Q3,Q4,Q5" data-ziel="teil4">
+    <strong>Q1 und Q2 beide richtig.</strong> Das Verfahren sitzt, auch mit negativem Faktor. Q3 bis Q5 sind dieselbe Rechnung mit ½, Kommazahlen und −⅓. Wenn du dir dabei sicher bist, spring zu Teil 4. Dort kommt Neues.
   </div>
 
   <div class="aufgabe eingabe" data-id="Q3" data-loesung="S(3 | −3,5)" data-muster="^[^\d−-]*\+?\s*3[^\d−-]+[−-]\s*(3[,.]5|7\s*/\s*2)[^\d]*$">
@@ -100,7 +104,7 @@
     <p class="erklaerung">Durch −⅓ teilen heißt mal −3: −⅓[x² − 6x + 3] = −⅓[(x − 3)² − 9 + 3] = −⅓[(x − 3)² − 6] = −⅓(x − 3)² + 2. <strong>S(3 | 2)</strong>. Probe: −⅓ · 9 + 2 = −1 ✓</p>
   </div>
 
-  <h2><span class="nr">4</span>Lesen statt rechnen</h2>
+  <h2 id="teil4"><span class="nr">4</span>Lesen statt rechnen</h2>
   <p>Viele Teilaufgaben in der Schulaufgabe gehen ohne Rechnung, wenn die Scheitelpunktform dasteht. Aber nur, wenn du d und e nicht vertauschst.</p>
 
   <div class="aufgabe mc" data-id="L1">

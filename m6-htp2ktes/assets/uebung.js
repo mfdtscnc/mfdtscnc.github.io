@@ -56,6 +56,8 @@
  *     <ul class="kernpunkte"><li>…</li><li>…</li><li>…</li></ul>
  *   </div>
  *   Richtig, wenn alle Kernpunkte abgehakt sind (bzw. mindestens data-mindestens).
+ *   Optional data-saetze="5": Mindestzahl an Sätzen. Unter dem Feld steht ein Zähler,
+ *   und „Fertig“ geht erst, wenn genug Sätze dastehen (seit Lektion 2 Erzählen).
  *   Mit data-text-senden geht der geschriebene Text nach dem Auswerten mit in den
  *   Rückkanal (Feld „texte“, Spalte texte_json), egal ob richtig oder nicht. Nur für
  *   Aufgaben, bei denen der Elternteil das ausdrücklich will (Erzählen, seit 28.11.2026).
@@ -651,6 +653,22 @@
     zeige.type = "button";
     const r = rueckmeldung(aufgabe);
     aufgabe.insertBefore(feld, kern);
+    // Optional data-saetze: Mindestzahl an Sätzen, mit Zähler unter dem Feld.
+    const saetzeSoll = Number(aufgabe.dataset.saetze) || 0;
+    // „Hörst du das?“, flüsterte Lena. zählt als ein Satz (Zeichen vor „“, …“ nicht mitzählen).
+    const zaehleSaetze = (t) => (t.match(/[.!?…]+(?=\s|$)|[.!?…]+[“”"«»](?!\s*,)/g) || []).length;
+    let aktualisiere = () => {};
+    if (saetzeSoll) {
+      feld.rows = 6;
+      const zaehler = el("p", "klein");
+      aktualisiere = () => {
+        const n = zaehleSaetze(feld.value.trim());
+        zaehler.textContent = "Sätze: " + n + " von mindestens " + saetzeSoll + (n >= saetzeSoll ? " ✓" : "");
+      };
+      feld.addEventListener("input", aktualisiere);
+      aktualisiere();
+      aufgabe.insertBefore(zaehler, kern);
+    }
     aufgabe.insertBefore(zeige, kern);
 
     const anleitung = el("p", "klein",
@@ -679,6 +697,7 @@
       },
       (st) => {
         feld.value = String(st.text || "");
+        aktualisiere();
         if (st.gezeigt) zeige.click();
         (st.haken || []).forEach((h, i) => { if (kaesten[i]) kaesten[i].checked = !!h; });
         if (st.gezeigt && st.ausgewertet) auswerten.click();
@@ -690,6 +709,11 @@
       if (feld.value.trim().length < 8) {
         r.className = "rueckmeldung nein";
         r.textContent = "Schreib erst eine eigene Antwort – auch wenn du unsicher bist. Genau das trainiert dein Gedächtnis.";
+        return;
+      }
+      if (saetzeSoll && zaehleSaetze(feld.value.trim()) < saetzeSoll) {
+        r.className = "rueckmeldung nein";
+        r.textContent = "Noch zu kurz: Schreib mindestens " + saetzeSoll + " Sätze. Jeder Satz endet mit Punkt, Frage- oder Ausrufezeichen.";
         return;
       }
       r.textContent = "";

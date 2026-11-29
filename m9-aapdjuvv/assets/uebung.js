@@ -83,7 +83,8 @@
  * 9) Satzzeichen setzen (seit Erzählen Lektion 3, wörtliche Rede): Zwischen allen
  *    Wörtern (und vor dem ersten) ist eine Lücke. Antippen, dann Zeichen aus der
  *    Leiste wählen („ “ : , . ! ? und ⌫). {…} steht für die richtigen Zeichen an dieser
- *    Stelle, auch mehrere: {!“,}. Leerzeichen in {…} zählen nicht.
+ *    Stelle, auch mehrere: {!“,}. Leerzeichen in {…} zählen nicht. Sind mehrere
+ *    Lösungen richtig, mit | trennen: {.“|!“} (die erste wird bei „fehlt“ gezeigt).
  *   <div class="aufgabe satzzeichen" data-id="R1">
  *     <p class="satz">Paul flüsterte{:} {„}Da ist jemand{!“}</p>
  *   </div>
@@ -512,19 +513,22 @@
     const satz = aufgabe.querySelector(".satz");
     const ohneLeer = (t) => t.replace(/\s+/g, "");
     const woerter = [];
-    const soll = [""]; // Lücke 0 vor dem ersten Wort, Lücke i nach Wort i-1
+    // Pro Lücke eine Liste erlaubter Lösungen; {.“|!“} = zwei richtige Möglichkeiten
+    const varianten = (t) => (t == null ? [""] : t.split("|").map(ohneLeer));
+    const verbinde = (a, b) => a.flatMap((x) => b.map((y) => x + y));
+    const soll = [[""]]; // Lücke 0 vor dem ersten Wort, Lücke i nach Wort i-1
     satz.textContent.trim().split(/\s+/).forEach((st) => {
       const m = st.match(/^(?:\{([^}]*)\})?(.*?)(?:\{([^}]*)\})?$/);
-      soll[soll.length - 1] += ohneLeer(m[1] || "");
+      soll[soll.length - 1] = verbinde(soll[soll.length - 1], varianten(m[1]));
       woerter.push(m[2]);
-      soll.push(ohneLeer(m[3] || ""));
+      soll.push(varianten(m[3]));
     });
     const zeichen = (aufgabe.dataset.zeichen || "„|“|:|,|.|!|?").split("|");
     satz.textContent = "";
     const luecken = soll.map((s, i) => {
       const l = el("button", "luecke zz");
       l.type = "button";
-      l.dataset.soll = s;
+      l.dataset.soll = s[0];
       l.dataset.nach = i === 0 ? "(Anfang)" : woerter[i - 1];
       l.setAttribute("aria-label", i === 0 ? "Zeichen vor „" + woerter[0] + "“" : "Zeichen nach „" + woerter[i - 1] + "“");
       return l;
@@ -621,11 +625,11 @@
       const fehler = [];
       let fehlt = 0, falsch = 0;
       luecken.forEach((l, i) => {
-        const ist = inhalt[i], s = l.dataset.soll;
-        if (ist === s) { if (s) l.classList.add("treffer"); return; }
+        const ist = inhalt[i], erlaubt = soll[i], s = erlaubt[0];
+        if (erlaubt.includes(ist)) { if (ist) l.classList.add("treffer"); return; }
         if (!ist) { fehlt++; l.classList.add("fehlt"); l.textContent = anzeige(i, s); }
         else { falsch++; l.classList.add("zuviel"); }
-        fehler.push(l.dataset.nach + ": " + (ist || "nichts") + " statt " + (s || "nichts"));
+        fehler.push(l.dataset.nach + ": " + (ist || "nichts") + " statt " + erlaubt.map((x) => x || "nichts").join(" oder "));
       });
       if (!fehler.length) {
         aufgabe.classList.add("geloest");

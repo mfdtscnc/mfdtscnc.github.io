@@ -80,6 +80,16 @@
  *   Musterlösung und Punkte sind per CSS versteckt, bis „Fertig gerechnet“ geklickt ist.
  *   Richtig ab data-mindestens Haken (Standard: alle). Gesendet wird, was fehlte.
  *
+ * 9) Satzzeichen setzen (seit Erzählen Lektion 3, wörtliche Rede): Zwischen allen
+ *    Wörtern (und vor dem ersten) ist eine Lücke. Antippen, dann Zeichen aus der
+ *    Leiste wählen („ “ : , . ! ? und ⌫). {…} steht für die richtigen Zeichen an dieser
+ *    Stelle, auch mehrere: {!“,}. Leerzeichen in {…} zählen nicht.
+ *   <div class="aufgabe satzzeichen" data-id="R1">
+ *     <p class="satz">Paul flüsterte{:} {„}Da ist jemand{!“}</p>
+ *   </div>
+ *   Optional data-zeichen="„|“|:|,|.|!|?" (Auswahl in der Leiste). Satzzeichen, die nicht
+ *   geübt werden, schreibt man einfach normal in den Text.
+ *
  * Fortschritt: <div id="fortschritt"></div> irgendwo auf der Seite zeigt den Stand
  * und bietet „Ergebnis kopieren“ an (zum Einfügen in den Chat mit Claude).
  *
@@ -479,6 +489,146 @@
         if (fehlend.length) notiz.push("fehlte nach: " + fehlend.join(", "));
         if (zuviel.length) notiz.push("zu viel nach: " + zuviel.join(", "));
         erfasse(aufgabe.dataset.id, false, notiz.join("; "));
+      }
+      merke();
+    });
+  }
+
+  /* ---------- 9) Satzzeichen setzen ---------- */
+  function initSatzzeichen(aufgabe) {
+    const satz = aufgabe.querySelector(".satz");
+    const ohneLeer = (t) => t.replace(/\s+/g, "");
+    const woerter = [];
+    const soll = [""]; // Lücke 0 vor dem ersten Wort, Lücke i nach Wort i-1
+    satz.textContent.trim().split(/\s+/).forEach((st) => {
+      const m = st.match(/^(?:\{([^}]*)\})?(.*?)(?:\{([^}]*)\})?$/);
+      soll[soll.length - 1] += ohneLeer(m[1] || "");
+      woerter.push(m[2]);
+      soll.push(ohneLeer(m[3] || ""));
+    });
+    const zeichen = (aufgabe.dataset.zeichen || "„|“|:|,|.|!|?").split("|");
+    satz.textContent = "";
+    const luecken = soll.map((s, i) => {
+      const l = el("button", "luecke zz");
+      l.type = "button";
+      l.dataset.soll = s;
+      l.dataset.nach = i === 0 ? "(Anfang)" : woerter[i - 1];
+      l.setAttribute("aria-label", i === 0 ? "Zeichen vor „" + woerter[0] + "“" : "Zeichen nach „" + woerter[i - 1] + "“");
+      return l;
+    });
+    const inhalt = soll.map(() => "");
+    luecken.forEach((l, i) => {
+      satz.appendChild(l);
+      if (i < woerter.length) satz.appendChild(document.createTextNode(woerter[i]));
+    });
+
+    // Anzeige: schließende Zeichen am Wort, dann Leerzeichen, dann „ am nächsten Wort
+    function anzeige(i, t) {
+      const letzte = i === luecken.length - 1;
+      const vorne = i === 0;
+      if (vorne) return t;
+      const k = t.lastIndexOf("„");
+      const links = k >= 0 ? t.slice(0, k) : t;
+      const rechts = k >= 0 ? t.slice(k) : "";
+      return letzte ? t : links + " " + rechts;
+    }
+    function zeichne(i) {
+      const l = luecken[i];
+      l.textContent = anzeige(i, inhalt[i]);
+      l.classList.toggle("an", inhalt[i] !== "");
+    }
+    luecken.forEach((_, i) => zeichne(i));
+
+    const leiste = el("div", "zeichen-leiste");
+    leiste.setAttribute("role", "toolbar");
+    leiste.setAttribute("aria-label", "Satzzeichen");
+    const hinweis = el("span", "klein", "Tippe zuerst auf eine Lücke im Satz.");
+    let aktiv = -1;
+    function aktiviere(i) {
+      if (aktiv >= 0) luecken[aktiv].classList.remove("aktiv");
+      aktiv = i;
+      if (i >= 0) luecken[i].classList.add("aktiv");
+      hinweis.textContent = i >= 0 ? "" : "Tippe zuerst auf eine Lücke im Satz.";
+    }
+    function aendere(i, neu) {
+      inhalt[i] = neu;
+      aufraeumen();
+      zeichne(i);
+      geprueft = false;
+      merke();
+    }
+    zeichen.forEach((z) => {
+      const b = el("button", "zz-knopf", z);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        if (aufgabe.classList.contains("geloest")) return;
+        if (aktiv < 0) { hinweis.textContent = "Tippe zuerst auf eine Lücke im Satz."; return; }
+        aendere(aktiv, inhalt[aktiv] + z);
+      });
+      leiste.appendChild(b);
+    });
+    const weg = el("button", "zz-knopf weg", "⌫");
+    weg.type = "button";
+    weg.setAttribute("aria-label", "Letztes Zeichen löschen");
+    weg.addEventListener("click", () => {
+      if (aufgabe.classList.contains("geloest") || aktiv < 0) return;
+      aendere(aktiv, inhalt[aktiv].slice(0, -1));
+    });
+    leiste.append(weg, hinweis);
+    satz.after(leiste);
+
+    const r = rueckmeldung(aufgabe);
+    const knopf = el("button", "pruefen", "Prüfen");
+    knopf.type = "button";
+    aufgabe.insertBefore(knopf, r);
+
+    function aufraeumen() {
+      luecken.forEach((l, i) => { l.classList.remove("treffer", "zuviel", "fehlt"); zeichne(i); });
+      r.textContent = "";
+    }
+
+    let geprueft = false;
+    registriere(aufgabe,
+      () => (inhalt.some((t) => t) || geprueft ? { inhalt: inhalt.slice(), geprueft } : null),
+      (st) => {
+        (st.inhalt || []).forEach((t, i) => { if (i < inhalt.length) { inhalt[i] = String(t); zeichne(i); } });
+        if (st.geprueft) knopf.click();
+      });
+
+    luecken.forEach((l, i) => {
+      l.addEventListener("click", () => {
+        if (aufgabe.classList.contains("geloest")) return;
+        aktiviere(i);
+      });
+    });
+
+    knopf.addEventListener("click", () => {
+      geprueft = true;
+      aufraeumen();
+      const fehler = [];
+      let fehlt = 0, falsch = 0;
+      luecken.forEach((l, i) => {
+        const ist = inhalt[i], s = l.dataset.soll;
+        if (ist === s) { if (s) l.classList.add("treffer"); return; }
+        if (!ist) { fehlt++; l.classList.add("fehlt"); l.textContent = anzeige(i, s); }
+        else { falsch++; l.classList.add("zuviel"); }
+        fehler.push(l.dataset.nach + ": " + (ist || "nichts") + " statt " + (s || "nichts"));
+      });
+      if (!fehler.length) {
+        aufgabe.classList.add("geloest");
+        knopf.disabled = true;
+        aktiviere(-1);
+        hinweis.textContent = "";
+        r.className = "rueckmeldung ok";
+        r.textContent = "Alle Zeichen sitzen!";
+        erfasse(aufgabe.dataset.id, true);
+      } else {
+        const teile = [];
+        if (fehlt) teile.push(fehlt === 1 ? "1 Stelle fehlt (gestrichelt, die Lösung steht drin)" : fehlt + " Stellen fehlen (gestrichelt, die Lösung steht drin)");
+        if (falsch) teile.push(falsch === 1 ? "1 Stelle ist falsch (rot)" : falsch + " Stellen sind falsch (rot)");
+        r.className = "rueckmeldung nein";
+        r.textContent = teile.join(", ") + ". Verbessere mit ⌫ und prüfe nochmal.";
+        erfasse(aufgabe.dataset.id, false, fehler.join("; "));
       }
       merke();
     });
@@ -1061,6 +1211,7 @@
       if (a.classList.contains("mc")) initMC(a);
       else if (a.classList.contains("markieren")) initMarkieren(a);
       else if (a.classList.contains("komma")) initKomma(a);
+      else if (a.classList.contains("satzzeichen")) initSatzzeichen(a);
       else if (a.classList.contains("eingabe")) initEingabe(a);
       else if (a.classList.contains("zuordnen")) initZuordnen(a);
       else if (a.classList.contains("selbst")) initSelbst(a);

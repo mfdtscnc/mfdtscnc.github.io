@@ -70,6 +70,16 @@
  *   oben zählen nicht. data-gesamt (optional) = erwartete Gesamtzahl für Hinweise,
  *   sonst die Summe aus data-loesung.
  *
+ * 8) Auf Papier rechnen (seit Mathe 9 Lektion 2): Aufgabe auf dem Blatt rechnen, dann
+ *    Musterlösung aufdecken und die Bewertungspunkte abhaken, die richtig dastehen.
+ *   <div class="aufgabe papier" data-id="P1" data-mindestens="6">
+ *     <p class="frage">Rechne a) bis e) auf Papier.</p>
+ *     <div class="musterloesung">… beliebiges HTML …</div>
+ *     <ul class="kernpunkte"><li>Bewertungspunkt (nur Text)</li>…</ul>
+ *   </div>
+ *   Musterlösung und Punkte sind per CSS versteckt, bis „Fertig gerechnet“ geklickt ist.
+ *   Richtig ab data-mindestens Haken (Standard: alle). Gesendet wird, was fehlte.
+ *
  * Fortschritt: <div id="fortschritt"></div> irgendwo auf der Seite zeigt den Stand
  * und bietet „Ergebnis kopieren“ an (zum Einfügen in den Chat mit Claude).
  *
@@ -748,6 +758,72 @@
     });
   }
 
+  /* ---------- 8) Auf Papier rechnen, dann mit der Musterlösung vergleichen ---------- */
+  function initPapier(aufgabe) {
+    const muster = aufgabe.querySelector(".musterloesung");
+    const kern = aufgabe.querySelector(".kernpunkte");
+    const punkte = Array.from(kern.querySelectorAll("li"));
+    const mindestens = Number(aufgabe.dataset.mindestens) || punkte.length;
+    const r = rueckmeldung(aufgabe);
+    const zeige = el("button", "pruefen", "Fertig gerechnet – Musterlösung zeigen");
+    zeige.type = "button";
+    aufgabe.insertBefore(zeige, muster || kern);
+
+    const anleitung = el("p", "klein",
+      "Vergleiche Schritt für Schritt mit deinem Blatt. Hake nur ab, was bei dir richtig dasteht, mit Rechenweg. Sei so streng wie dein Lehrer." +
+      (mindestens < punkte.length ? " Geschafft ab " + mindestens + " von " + punkte.length + "." : ""));
+    const kaesten = punkte.map((p) => {
+      const label = el("label");
+      const kasten = el("input");
+      kasten.type = "checkbox";
+      label.appendChild(kasten);
+      label.appendChild(document.createTextNode(" " + p.textContent.trim()));
+      p.textContent = "";
+      p.appendChild(label);
+      return kasten;
+    });
+    const auswerten = el("button", "pruefen", "Auswerten");
+    auswerten.type = "button";
+    let gezeigt = false, ausgewertet = false;
+
+    registriere(aufgabe,
+      () => (gezeigt ? { gezeigt, haken: kaesten.map((k) => k.checked), ausgewertet } : null),
+      (st) => {
+        if (st.gezeigt) zeige.click();
+        (st.haken || []).forEach((h, i) => { if (kaesten[i]) kaesten[i].checked = !!h; });
+        if (st.gezeigt && st.ausgewertet) auswerten.click();
+      });
+    kaesten.forEach((k) => k.addEventListener("change", merke));
+
+    zeige.addEventListener("click", () => {
+      zeige.remove();
+      aufgabe.classList.add("gezeigt");
+      kern.before(anleitung);
+      kern.after(auswerten);
+      gezeigt = true;
+      merke();
+    });
+
+    auswerten.addEventListener("click", () => {
+      ausgewertet = true;
+      const fehlt = punkte.filter((p, i) => !kaesten[i].checked).map((p) => p.textContent.trim());
+      const haben = punkte.length - fehlt.length;
+      const ok = haben >= mindestens;
+      kaesten.forEach((k) => (k.disabled = true));
+      auswerten.disabled = true;
+      aufgabe.classList.add("geloest");
+      if (!ok) aufgabe.classList.add("nicht-ganz");
+      punkte.forEach((p, i) => { if (!kaesten[i].checked) p.classList.add("fehlt"); });
+      r.className = ok ? "rueckmeldung ok" : "rueckmeldung nein";
+      r.textContent = haben + " von " + punkte.length + " Punkten. " + (ok
+        ? (fehlt.length ? "Gut! Rechne die rot markierten Schritte trotzdem noch einmal sauber nach." : "Stark, das ist Schulaufgaben-Niveau.")
+        : "Rechne die rot markierten Schritte noch einmal auf deinem Blatt, mit der Musterlösung daneben.");
+      const notiz = haben + "/" + punkte.length + (fehlt.length ? "; nicht richtig: " + fehlt.join(" / ") : "");
+      erfasse(aufgabe.dataset.id, ok, ok ? "" : notiz);
+      merke();
+    });
+  }
+
   /* ---------- 7) Energiestufenmodell bauen ---------- */
   function initStufen(aufgabe) {
     const soll = aufgabe.dataset.loesung.split(",").map(Number);
@@ -989,6 +1065,7 @@
       else if (a.classList.contains("zuordnen")) initZuordnen(a);
       else if (a.classList.contains("selbst")) initSelbst(a);
       else if (a.classList.contains("stufen")) initStufen(a);
+      else if (a.classList.contains("papier")) initPapier(a);
     });
     aufgabenZahl = aufgaben.length;
     initFortschritt();

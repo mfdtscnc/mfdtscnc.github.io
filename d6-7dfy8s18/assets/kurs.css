@@ -320,3 +320,12 @@ details.abruf[open] summary { margin-bottom: .4rem; }
 .rechnung li { margin: .15rem 0; }
 .rechnung .rand { color: var(--tinte-2); margin-left: 1.2rem; }
 .durchgestrichen { text-decoration: line-through; text-decoration-color: var(--falsch); }
+
+/* Auf Papier rechnen (uebung.js Typ 8) */
+.aufgabe.papier:not(.gezeigt) .musterloesung,
+.aufgabe.papier:not(.gezeigt) .kernpunkte { display: none; }
+.aufgabe.papier .musterloesung { border-left: 3px solid var(--akzent); padding: .2rem 0 .2rem .9rem; margin: .6rem 0 .9rem; }
+.aufgabe.papier .musterloesung p { margin: .35rem 0; }
+.aufgabe-text { list-style: none; padding: 0; margin: .4rem 0; }
+.aufgabe-text li { margin: .35rem 0; padding-left: 1.6rem; text-indent: -1.6rem; }
+.aufgabe-text li b { display: inline-block; width: 1.6rem; text-indent: 0; }

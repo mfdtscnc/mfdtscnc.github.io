@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scheitelpunktform mit Faktor – Schulaufgaben-Niveau</title>
+<link rel="stylesheet" href="../assets/kurs.css">
+<script src="../assets/uebung.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="kurs"><a href="../index.html">Mathe 9 · Schulaufgabe 1</a> · Lektion 2 · ca. 40 Minuten, auf zwei Tage teilbar</p>
+  <h1>Scheitelpunktform mit Faktor</h1>
+  <p class="untertitel">Quadratische Ergänzung, wenn vor x² keine 1 steht. Dazu alles, was der Lehrer daran anschließt: Nullstellen, Wertebereich, Parameter und „Erläutere“.</p>
+
+  <p class="mission"><strong>Dein Gewinn:</strong> Du bringst jede Funktion wie f(x) = −0,5x² + 2x + 6 sicher in die Scheitelpunktform und beantwortest danach die Folgefragen einer Schulaufgabe. Im Trainer und im Gesamtcheck hast du genau hier Punkte verloren, bei a = −½ und bei a = 2.</p>
+
+  <p>Diese Lektion ist schwerer als der Gesamtcheck. Rechne alles auf einem Blatt mit, ohne Taschenrechner und immer mit Rechenweg. Teil 6 ist eine Aufgabe wie in der Schulaufgabe.</p>
+
+  <h2><span class="nr">1</span>Wo der Fehler steckt</h2>
+  <p>So hast du im Schulaufgabentrainer gerechnet:</p>
+  <div class="kasten warnung">
+    <ul class="rechnung">
+      <li>h(x) = −<span class="bruch"><span>1</span><span>2</span></span>x² − 3x + 2</li>
+      <li class="durchgestrichen">= −<span class="bruch"><span>1</span><span>2</span></span>[x² − 1,5x + 1]</li>
+      <li>… → S(0,75 | −0,22)</li>
+    </ul>
+  </div>
+  <div class="aufgabe mc" data-id="F1">
+    <p class="frage">Was ist beim Ausklammern schiefgegangen?</p>
+    <div class="optionen">
+      <button data-richtig>In der Klammer wurde durch 2 statt durch −½ geteilt.</button>
+      <button>Man darf −½ nur aus dem ersten Summanden ausklammern.</button>
+      <button>In der Klammer wurde mit 2 statt mit −½ multipliziert.</button>
+      <button>Man muss zuerst die Zahl 2 auf die andere Seite bringen.</button>
+    </div>
+    <p class="erklaerung">Ausklammern heißt: <strong>jeden</strong> Summanden durch den Faktor teilen. −3x : (−½) = −3x · (−2) = <strong>+6x</strong>, und 2 : (−½) = 2 · (−2) = <strong>−4</strong>. Durch −½ teilen ist dasselbe wie mal −2, deshalb drehen sich die Vorzeichen um.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="E1" data-loesung="x² + 6x − 4" data-muster="^\s*[\[(]?\s*x\s*(²|\^\s*2)\s*\+\s*6\s*x\s*[−-]\s*4\s*[\])]?\s*$">
+    <p class="frage">Ergänze richtig: h(x) = −½x² − 3x + 2 = −½ [ … ]. Was steht in der Klammer? (x² darfst du als <code>x^2</code> tippen.)</p>
+    <p class="erklaerung">−½ · x² = −½x² ✓, −½ · 6x = −3x ✓, −½ · (−4) = 2 ✓. <strong>x² + 6x − 4</strong>. Mach diese Probe im Kopf immer, bevor du weiterrechnest.</p>
+  </div>
+
+  <h2><span class="nr">2</span>Das Verfahren in vier Schritten</h2>
+  <div class="kasten merke">
+    <span class="titel">Quadratische Ergänzung mit Faktor</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li><strong>Ausklammern:</strong> den Faktor a aus <strong>allen drei</strong> Summanden, also auch aus der Zahl.</li>
+      <li><strong>Ergänzen:</strong> in der Klammer die Hälfte der Zahl vor x nehmen, quadrieren, addieren und gleich wieder abziehen.</li>
+      <li><strong>Zusammenfassen:</strong> binomische Formel bilden, die übrigen Zahlen verrechnen.</li>
+      <li><strong>Ausmultiplizieren:</strong> a wieder mit der eckigen Klammer multiplizieren, dann Scheitel ablesen: a(x + d)² + e → S(−d | e).</li>
+    </ol>
+  </div>
+  <div class="kasten">
+    <span class="titel">Beispiel</span>
+    <ul class="rechnung">
+      <li>h(x) = −½x² − 3x + 2</li>
+      <li>= −½ [x² + 6x − 4] <span class="rand">1. ausklammern</span></li>
+      <li>= −½ [x² + 6x + 3² − 3² − 4] <span class="rand">2. ergänzen</span></li>
+      <li>= −½ [(x + 3)² − 13] <span class="rand">3. zusammenfassen</span></li>
+      <li>= −½ (x + 3)² + 6,5 <span class="rand">4. ausmultiplizieren: −½ · (−13) = +6,5</span></li>
+      <li><strong>S(−3 | 6,5)</strong>, höchster Punkt, weil a &lt; 0</li>
+    </ul>
+  </div>
+
+  <div class="kasten">
+    <span class="titel">Zwei Proben in zehn Sekunden</span>
+    <p><strong>Probe 1, x = 0 einsetzen:</strong> Die Scheitelform muss die Zahl c der Ausgangsform liefern. −½ · 3² + 6,5 = −4,5 + 6,5 = 2 ✓</p>
+    <p><strong>Probe 2, x-Wert des Scheitels:</strong> Er liegt in der Mitte der Nullstellen. Aus der Mitternachtsformel folgt x<sub>S</sub> = <span class="bruch"><span>−b</span><span>2a</span></span> = <span class="bruch"><span>3</span><span>−1</span></span> = −3 ✓</p>
+    <p class="klein">In der Schulaufgabe zählt bei „Bringe in die Scheitelpunktform“ nur die Ergänzung als Rechenweg. Die Proben machst du am Rand, so findest du deine Fehler selbst.</p>
+  </div>
+
+  <h2><span class="nr">3</span>Fünf Funktionen, fünf Fallen</h2>
+  <p>Rechne jede Funktion mit allen vier Schritten auf dem Blatt und mach die Probe mit x = 0. Gib dann den Scheitel ein, z. B. <code>S(−1|4)</code>. Kommazahlen mit Komma.</p>
+
+  <div class="aufgabe eingabe" data-id="Q1" data-loesung="S(−2 | −5)" data-muster="^[^\d−-]*[−-]\s*2[^\d−-]+[−-]\s*5[^\d]*$">
+    <p class="frage">f(x) = 3x² + 12x + 7 <span class="klein">(Die 7 ist nicht durch 3 teilbar. Lass sie als Bruch stehen.)</span></p>
+    <p class="erklaerung">3[x² + 4x + <span class="bruch"><span>7</span><span>3</span></span>] = 3[(x + 2)² − 4 + <span class="bruch"><span>7</span><span>3</span></span>] = 3(x + 2)² − 12 + 7 = 3(x + 2)² − 5. <strong>S(−2 | −5)</strong>. Trick: Beim Ausmultiplizieren 3 · <span class="bruch"><span>7</span><span>3</span></span> = 7, der Bruch verschwindet wieder. Probe: 3 · 4 − 5 = 7 ✓</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="Q2" data-loesung="S(3 | 8)" data-muster="^[^\d−-]*\+?\s*3[^\d−-]+\+?\s*8[^\d]*$">
+    <p class="frage">f(x) = −2x² + 12x − 10</p>
+    <p class="erklaerung">−2[x² − 6x + 5] = −2[(x − 3)² − 9 + 5] = −2[(x − 3)² − 4] = −2(x − 3)² + 8. <strong>S(3 | 8)</strong>. Innen wird aus +12x durch (−2) ein −6x und aus −10 ein +5. Probe: −2 · 9 + 8 = −10 ✓</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="Q3" data-loesung="S(3 | −3,5)" data-muster="^[^\d−-]*\+?\s*3[^\d−-]+[−-]\s*(3[,.]5|7\s*/\s*2)[^\d]*$">
+    <p class="frage">f(x) = <span class="bruch"><span>1</span><span>2</span></span>x² − 3x + 1</p>
+    <p class="erklaerung">Durch ½ teilen heißt mal 2: ½[x² − 6x + 2] = ½[(x − 3)² − 9 + 2] = ½[(x − 3)² − 7] = ½(x − 3)² − 3,5. <strong>S(3 | −3,5)</strong>. Probe: ½ · 9 − 3,5 = 1 ✓</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="Q4" data-loesung="S(−1,5 | −3,5)" data-muster="^[^\d−-]*[−-]\s*(1[,.]5|3\s*/\s*2)[^\d−-]+[−-]\s*(3[,.]5|7\s*/\s*2)[^\d]*$">
+    <p class="frage">f(x) = 2x² + 6x + 1 <span class="klein">(Die Hälfte von 3 ist keine ganze Zahl. Rechne mit Kommazahlen weiter.)</span></p>
+    <p class="erklaerung">2[x² + 3x + 0,5] = 2[(x + 1,5)² − 2,25 + 0,5] = 2[(x + 1,5)² − 1,75] = 2(x + 1,5)² − 3,5. <strong>S(−1,5 | −3,5)</strong>. Achtung: 1,5² = 2,25. Probe: 2 · 2,25 − 3,5 = 1 ✓</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="Q5" data-loesung="S(3 | 2)" data-muster="^[^\d−-]*\+?\s*3[^\d−-]+\+?\s*2[^\d]*$">
+    <p class="frage">f(x) = −<span class="bruch"><span>1</span><span>3</span></span>x² + 2x − 1</p>
+    <p class="erklaerung">Durch −⅓ teilen heißt mal −3: −⅓[x² − 6x + 3] = −⅓[(x − 3)² − 9 + 3] = −⅓[(x − 3)² − 6] = −⅓(x − 3)² + 2. <strong>S(3 | 2)</strong>. Probe: −⅓ · 9 + 2 = −1 ✓</p>
+  </div>
+
+  <h2><span class="nr">4</span>Lesen statt rechnen</h2>
+  <p>Viele Teilaufgaben in der Schulaufgabe gehen ohne Rechnung, wenn die Scheitelpunktform dasteht. Aber nur, wenn du d und e nicht vertauschst.</p>
+
+  <div class="aufgabe mc" data-id="L1">
+    <p class="frage">Welchen Scheitel hat f(x) = −3(x − 4)² + 1?</p>
+    <div class="optionen">
+      <button data-richtig>S(4 | 1)</button>
+      <button>S(−4 | 1)</button>
+      <button>S(1 | 4)</button>
+      <button>S(4 | −1)</button>
+    </div>
+    <p class="erklaerung">In der Klammer steht x − 4, also x + d mit d = −4. Der Scheitel ist S(−d | e) = S(4 | 1). Merkhilfe: Die Zahl in der Klammer ist das, was x sein muss, damit die Klammer 0 wird.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="L2">
+    <p class="frage">Die Normalparabel wird mit dem Faktor 2 gestreckt, um 3 nach rechts und um 2 nach unten verschoben. Welcher Term gehört dazu?</p>
+    <div class="optionen">
+      <button data-richtig>f(x) = 2(x − 3)² − 2</button>
+      <button>f(x) = 2(x + 3)² − 2</button>
+      <button>f(x) = 2(x − 2)² − 3</button>
+      <button>f(x) = 2(x + 2)² + 3</button>
+    </div>
+    <p class="erklaerung">Nach rechts heißt: Der Scheitel hat einen positiven x-Wert, also x − 3 in der Klammer. Die Verschiebung nach oben oder unten steht <strong>außerhalb</strong> der Klammer. Im Trainer hattest du die beiden vertauscht.</p>
+  </div>
+
+  <div class="aufgabe zuordnen" data-id="L3" data-kategorien="keine|eine|zwei">
+    <p class="frage">Wie viele Nullstellen hat die Funktion? Ohne Rechnung, nur aus a und dem Scheitel.</p>
+    <ul class="paare">
+      <li data-kategorie="zwei">f(x) = −2(x − 1)² + 3</li>
+      <li data-kategorie="eine">f(x) = 0,5(x + 4)²</li>
+      <li data-kategorie="keine">f(x) = 3(x − 2)² + 1</li>
+      <li data-kategorie="keine">f(x) = −(x + 5)² − 2</li>
+      <li data-kategorie="zwei">f(x) = 0,5(x − 3)² − 4</li>
+      <li data-kategorie="eine">f(x) = −4(x + 1)²</li>
+    </ul>
+    <p class="erklaerung">Liegt der Scheitel <strong>über</strong> der x-Achse (e &gt; 0) und ist die Parabel nach <strong>unten</strong> geöffnet (a &lt; 0), schneidet sie die x-Achse zweimal. Dasselbe gilt für e &lt; 0 und a &gt; 0. Haben a und e dasselbe Vorzeichen, gibt es keine Nullstelle. Bei e = 0 liegt der Scheitel auf der x-Achse: genau eine.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="L4">
+    <p class="frage">Begründe, dass f(x) = 2(x + 1)² + 3 keine Nullstelle hat. Welche Begründung ist vollständig?</p>
+    <div class="optionen">
+      <button data-richtig>Der Scheitel S(−1 | 3) liegt über der x-Achse, und die Parabel ist nach oben geöffnet.</button>
+      <button>Der Scheitel S(−1 | 3) liegt über der x-Achse, deshalb kann die Parabel sie nicht schneiden.</button>
+      <button>Die Parabel ist nach oben geöffnet, weil a = 2 positiv ist, deshalb gibt es keine Nullstelle.</button>
+      <button>In der Klammer steht x + 1, und eine Summe mit positiver Zahl kann nie null werden.</button>
+    </div>
+    <p class="erklaerung">Du brauchst <strong>beide</strong> Teile: Lage des Scheitels und Öffnung. Ein Scheitel über der x-Achse allein reicht nicht, denn −2(x + 1)² + 3 hat zwei Nullstellen. Rechnerisch: (x + 1)² ≥ 0, also 2(x + 1)² + 3 ≥ 3 &gt; 0.</p>
+  </div>
+
+  <p>Jetzt in beide Richtungen: von der Scheitelform zu den Nullstellen und vom Graphen zur Gleichung.</p>
+
+  <div class="aufgabe eingabe" data-id="N1" data-loesung="L = {1; 5}" data-muster="^[^\d−-]*(1[^\d−-]+5|5[^\d−-]+1)[^\d−-]*$">
+    <p class="frage">In Q2 hast du f(x) = −2(x − 3)² + 8 bekommen. Berechne die Nullstellen aus dieser Form. Gib die Lösungsmenge an.</p>
+    <p class="erklaerung">−2(x − 3)² + 8 = 0 → −2(x − 3)² = −8 → (x − 3)² = 4 → x − 3 = 2 oder x − 3 = −2 → <strong>L = {1; 5}</strong>. Hier ist Wurzel ziehen richtig, weil das Quadrat allein steht, aber mit ±. Kontrolle: Die Mitte von 1 und 5 ist 3, das ist der x-Wert des Scheitels.</p>
+  </div>
+
+  <div class="kasten">
+    <span class="titel">Eine Parabel</span>
+    <p>Der Graph von f schneidet die x-Achse bei x = −1 und x = 5. Sein Scheitel ist S(2 | −9), die Parabel ist nach oben geöffnet.</p>
+  </div>
+  <div class="aufgabe mc" data-id="G1">
+    <p class="frage">Welche Lösungsmenge hat die Gleichung f(x) = 0?</p>
+    <div class="optionen">
+      <button data-richtig>L = {−1; 5}</button>
+      <button>L = {2; −9}</button>
+      <button>L = {2}</button>
+      <button>L = {−9}</button>
+    </div>
+    <p class="erklaerung">f(x) = 0 heißt: Der y-Wert ist 0. Das sind die Punkte <strong>auf der x-Achse</strong>, und von ihnen brauchst du die x-Werte. Der Scheitel hat damit nichts zu tun. Im Gesamtcheck hattest du hier den Scheitel gewählt.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="G2" data-loesung="L = {2}" data-muster="^[^\d−-]*2[^\d−-]*$">
+    <p class="frage">Welche Lösungsmenge hat die Gleichung f(x) = −9?</p>
+    <p class="erklaerung">Gesucht sind alle x, für die der y-Wert −9 ist. Die Parabel erreicht y = −9 nur im Scheitel, tiefer kommt sie nicht. <strong>L = {2}</strong>. Für f(x) = −10 gäbe es keine Lösung, für f(x) = 0 zwei.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="T1" data-loesung="z. B. f(x) = −2(x + 1)² + 4" data-muster="^\s*((f\s*\(\s*x\s*\)|y)\s*=\s*)?[−-]\s*([2-9]|[1-9]\d+|1[,.]\d*[1-9])([,.]\d+)?\s*[·*]?\s*\(\s*x\s*\+\s*1\s*\)\s*(²|\^\s*2)\s*\+\s*4\s*$">
+    <p class="frage">Gib den Term einer Funktion in Scheitelpunktform an: Der Graph ist nach unten geöffnet, enger als die Normalparabel und hat den Scheitel S(−1 | 4). (Faktor als ganze Zahl oder Kommazahl, x² als <code>^2</code> erlaubt.)</p>
+    <p class="erklaerung">Nach unten: a &lt; 0. Enger: |a| &gt; 1. Also a &lt; −1, zum Beispiel a = −2. Scheitel S(−1 | 4) → (x + 1) und + 4. Eine richtige Antwort ist <strong>f(x) = −2(x + 1)² + 4</strong>. Mit −1,5 oder −3 statt −2 stimmt es auch.</p>
+  </div>
+
+  <h2><span class="nr">5</span>Mit Parameter</h2>
+  <p>Der Lehrer fragt gern „Für welche Werte von … gilt …? Erläutere.“ Gemeint ist eine Bedingung mit Begründung, kein Zahlenbeispiel.</p>
+  <div class="kasten"><p class="formel-block">f(x) = 2x² − 8x + c</p></div>
+  <div class="aufgabe mc" data-id="K1">
+    <p class="frage">Welchen Scheitel hat der Graph, abhängig von c?</p>
+    <div class="optionen">
+      <button data-richtig>S(2 | c − 8)</button>
+      <button>S(2 | c − 4)</button>
+      <button>S(4 | c − 16)</button>
+      <button>S(−2 | c − 8)</button>
+    </div>
+    <p class="erklaerung">2[x² − 4x + <span class="bruch"><span>c</span><span>2</span></span>] = 2[(x − 2)² − 4 + <span class="bruch"><span>c</span><span>2</span></span>] = 2(x − 2)² − 8 + c. <strong>S(2 | c − 8)</strong>. Die −4 in der Klammer wird beim Ausmultiplizieren zu −8. Genau das war dein Fehler im Gesamtcheck bei 2x² − 8x + 5.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="K2" data-loesung="c > 8" data-muster="^\s*((c\s*)?(>|größer\s*(als)?)\s*8|8\s*<\s*c)\s*$">
+    <p class="frage">Für welche Werte von c hat f keine Nullstelle? Schreib die Bedingung, z. B. <code>c &lt; 3</code>.</p>
+    <p class="erklaerung">Die Parabel ist nach oben geöffnet (a = 2 &gt; 0). Sie hat keine Nullstelle, wenn der Scheitel <strong>über</strong> der x-Achse liegt: c − 8 &gt; 0, also <strong>c &gt; 8</strong>. Bei c = 8 gibt es genau eine Nullstelle, bei c &lt; 8 zwei. Mit der Diskriminante geht es auch: D = 64 − 8c &lt; 0 ⇔ c &gt; 8.</p>
+  </div>
+
+  <h2><span class="nr">6</span>Schulaufgabe: auf Papier</h2>
+  <p>Nimm ein neues Blatt und stell dir 12 Minuten. Rechne alles mit Rechenweg, so wie du es abgeben würdest. Schau erst danach in die Musterlösung.</p>
+  <div class="kasten">
+    <span class="titel">Aufgabe</span>
+    <p>Gegeben ist die Funktion f(x) = −0,5x² + 2x + 6.</p>
+    <ul class="aufgabe-text">
+      <li><b>a)</b> Bringe f in die Scheitelpunktform und gib den Scheitel S an.</li>
+      <li><b>b)</b> Beschreibe, wie der Graph von f aus der Normalparabel entsteht.</li>
+      <li><b>c)</b> Berechne die Nullstellen von f.</li>
+      <li><b>d)</b> Gib den größten Funktionswert von f an und begründe.</li>
+      <li><b>e)</b> Erläutere, für welche Werte von k die Gleichung f(x) = k zwei, genau eine oder keine Lösung hat.</li>
+    </ul>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="P1a" data-loesung="S(2 | 8)" data-muster="^[^\d−-]*\+?\s*2[^\d−-]+\+?\s*8[^\d]*$">
+    <p class="frage">Trag deinen Scheitel aus a) ein.</p>
+    <p class="erklaerung">S(2 | 8). Den Rechenweg findest du gleich in der Musterlösung.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="P1c" data-loesung="L = {−2; 6}" data-muster="^[^\d−-]*([−-]\s*2[^\d−-]+\+?\s*6|\+?\s*6[^\d−-]+[−-]\s*2)[^\d−-]*$">
+    <p class="frage">Trag deine Lösungsmenge aus c) ein.</p>
+    <p class="erklaerung">L = {−2; 6}.</p>
+  </div>
+
+  <div class="aufgabe papier" data-id="P1" data-mindestens="7">
+    <p class="frage">Vergleiche dein ganzes Blatt mit der Musterlösung.</p>
+    <div class="musterloesung">
+      <p><strong>a)</strong></p>
+      <ul class="rechnung">
+        <li>f(x) = −0,5[x² − 4x − 12] <span class="rand">2x : (−0,5) = −4x, 6 : (−0,5) = −12</span></li>
+        <li>= −0,5[x² − 4x + 2² − 2² − 12]</li>
+        <li>= −0,5[(x − 2)² − 16]</li>
+        <li>= −0,5(x − 2)² + 8, also <strong>S(2 | 8)</strong></li>
+        <li class="klein">Probe: f(0) = −0,5 · 4 + 8 = 6 ✓</li>
+      </ul>
+      <p><strong>b)</strong> Die Normalparabel wird an der x-Achse gespiegelt, mit dem Faktor 0,5 gestaucht (weiter), um 2 nach rechts und um 8 nach oben verschoben.</p>
+      <p><strong>c)</strong></p>
+      <ul class="rechnung">
+        <li>−0,5(x − 2)² + 8 = 0 <span class="rand">| − 8</span></li>
+        <li>−0,5(x − 2)² = −8 <span class="rand">| : (−0,5)</span></li>
+        <li>(x − 2)² = 16</li>
+        <li>x − 2 = 4 oder x − 2 = −4</li>
+        <li>x = 6 oder x = −2, also <strong>L = {−2; 6}</strong></li>
+      </ul>
+      <p><strong>d)</strong> Der größte Funktionswert ist <strong>8</strong>. Begründung: a = −0,5 &lt; 0, die Parabel ist nach unten geöffnet, also ist der Scheitel S(2 | 8) der höchste Punkt.</p>
+      <p><strong>e)</strong> f(x) = k heißt: Wo hat der Graph den y-Wert k? Die Parabel ist nach unten geöffnet mit dem höchsten Punkt bei y = 8.</p>
+      <ul class="rechnung">
+        <li>k &lt; 8: zwei Lösungen (die waagrechte Gerade y = k schneidet die Parabel zweimal)</li>
+        <li>k = 8: genau eine Lösung, x = 2 (die Gerade berührt den Scheitel)</li>
+        <li>k &gt; 8: keine Lösung (die Gerade liegt über dem Scheitel)</li>
+      </ul>
+    </div>
+    <ul class="kernpunkte">
+      <li>a) −0,5 aus allen drei Summanden ausgeklammert: x² − 4x − 12</li>
+      <li>a) Ergänzt und zusammengefasst: (x − 2)² − 16</li>
+      <li>a) Ausmultipliziert: −0,5(x − 2)² + 8 und S(2 | 8)</li>
+      <li>b) Alle vier Teile: gespiegelt, gestaucht, 2 nach rechts, 8 nach oben</li>
+      <li>c) Bis (x − 2)² = 16 umgeformt und beide Lösungen mit ±: L = {−2; 6}</li>
+      <li>d) Größter Wert 8, mit Begründung über a &lt; 0</li>
+      <li>e) k &lt; 8 zwei, k = 8 eine, k &gt; 8 keine</li>
+      <li>e) Begründet mit dem höchsten Punkt (oder einer Skizze), nicht nur mit Zahlenbeispielen</li>
+    </ul>
+  </div>
+
+  <h2><span class="nr">7</span>Merkzettel</h2>
+  <div class="kasten">
+    <span class="titel">Merkzettel</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li>Den Faktor a aus <strong>allen drei</strong> Summanden ausklammern. Durch −½ teilen heißt mal −2.</li>
+      <li>Hälfte der Zahl vor x, quadrieren, addieren und abziehen.</li>
+      <li>Zum Schluss a wieder hineinmultiplizieren: a · (Zahl in der eckigen Klammer) = e.</li>
+      <li>a(x + d)² + e → S(−d | e). In der Klammer steht x, außen y.</li>
+      <li>Probe am Rand: x = 0 einsetzen gibt c, und x<sub>S</sub> = −b : (2a).</li>
+      <li>Nullstellen: a(x + d)² + e = 0 nach (x + d)² auflösen, dann Wurzel mit ±.</li>
+      <li>Anzahl der Nullstellen: a und e mit verschiedenem Vorzeichen → zwei, e = 0 → eine, gleiches Vorzeichen → keine. Begründen immer mit Scheitel <strong>und</strong> Öffnung.</li>
+      <li>f(x) = k: waagrechte Gerade y = k mit der Parabel schneiden, der Scheitel ist die Grenze.</li>
+    </ol>
+  </div>
+
+  <p class="klein"><strong>Zum Nachlesen:</strong> dein Skript, Abschnitt 2.5, Merkkasten „Scheitelpunktform“ und „quadratische Ergänzung mit Faktor“, und im Schulbuch (Lambacher Schweizer 9) die Aufgaben zur Scheitelpunktform in Kapitel 2. Was die Schulaufgabe prüfen darf, steht im <a href="https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik">LehrplanPLUS Mathematik 9</a>. Vorher: <a href="0001-welches-verfahren.html">Lektion 1: Welches Verfahren?</a></p>
+
+  <div id="fortschritt"></div>
+
+  <div class="weiter">
+    <p><strong>Etwas unklar?</strong> Frag nach! Schreib deine Frage auf und gib sie deinen Eltern. Sie können sie an Claude weitergeben, und du bekommst eine Erklärung oder eine passende Übung.</p>
+  </div>
+</main>
+</body>
+</html>

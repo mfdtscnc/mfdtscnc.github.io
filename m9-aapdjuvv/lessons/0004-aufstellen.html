@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aufstellen – Terme aus Bedingungen, Gleichungen aus Texten</title>
+<link rel="stylesheet" href="../assets/kurs.css">
+<script src="../assets/uebung.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="kurs"><a href="../index.html">Mathe 9 · Schulaufgabe 1</a> · Lektion 3 · ca. 30 Minuten</p>
+  <h1>Aufstellen</h1>
+  <p class="untertitel">Rechnen kannst du. Hier geht es um den Schritt davor: aus einem Satz einen Term oder eine Gleichung machen.</p>
+
+  <p class="mission"><strong>Dein Gewinn:</strong> Aufgaben wie „Gib eine Funktion an, deren Wertemenge … und die symmetrisch zu … ist“ oder „Ein Rechteck hat den Umfang … und die Fläche …“ löst du selbst. Bei „Teste dich!“ auf S. 73 waren genau diese Aufgaben (4b, d, e, 8 und 9) leer oder falsch angesetzt. Die Mitternachtsformel und die Diskriminante dagegen saßen.</p>
+
+  <p>Rechne auf einem Blatt mit. Ohne Taschenrechner.</p>
+
+  <h2><span class="nr">1</span>Bedingungen übersetzen</h2>
+  <p>Jede Bedingung in der Aufgabe verrät dir ein Stück der Scheitelpunktform f(x) = a(x − x<sub>S</sub>)² + y<sub>S</sub>. Du sammelst die Stücke, bis nur noch a fehlt, und bestimmst a mit einem Punkt.</p>
+  <div class="kasten merke">
+    <span class="titel">Übersetzungstabelle</span>
+    <table class="tabelle">
+      <tr><th>Das steht da</th><th>Das weißt du dann</th></tr>
+      <tr><td>Nullstellen x₁ und x₂</td><td>x<sub>S</sub> liegt in der Mitte: (x₁ + x₂) : 2</td></tr>
+      <tr><td>symmetrisch zur Geraden x = s</td><td>x<sub>S</sub> = s</td></tr>
+      <tr><td>kleinster Funktionswert m &nbsp;/&nbsp; W = [m; ∞[</td><td>y<sub>S</sub> = m und a &gt; 0 (Tiefpunkt)</td></tr>
+      <tr><td>größter Funktionswert M &nbsp;/&nbsp; W = ]−∞; M]</td><td>y<sub>S</sub> = M und a &lt; 0 (Hochpunkt)</td></tr>
+      <tr><td>fällt für x ≤ s, steigt für x ≥ s</td><td>Tiefpunkt bei x = s, a &gt; 0</td></tr>
+      <tr><td>steigt für x ≤ s, fällt für x ≥ s</td><td>Hochpunkt bei x = s, a &lt; 0</td></tr>
+      <tr><td>genau eine Nullstelle</td><td>Scheitel auf der x-Achse: y<sub>S</sub> = 0 (oder D = 0)</td></tr>
+      <tr><td>Scheitel auf der y-Achse</td><td>x<sub>S</sub> = 0, in der allgemeinen Form also b = 0</td></tr>
+      <tr><td>verschobene Normalparabel</td><td>a = 1</td></tr>
+      <tr><td>P(u | v) liegt auf dem Graphen &nbsp;/&nbsp; f(0) = c</td><td>einsetzen: f(u) = v. Damit bestimmst du a.</td></tr>
+    </table>
+  </div>
+
+  <div class="aufgabe mc" data-id="A1">
+    <p class="frage">Eine Parabel hat die Wertemenge W = ]−∞; −2]. Was folgt daraus?</p>
+    <div class="optionen">
+      <button data-richtig>Hochpunkt mit y = −2, nach unten geöffnet</button>
+      <button>Tiefpunkt mit y = −2, nach oben geöffnet</button>
+      <button>Hochpunkt mit x = −2, nach unten geöffnet</button>
+      <button>Nullstelle bei x = −2, nach unten geöffnet</button>
+    </div>
+    <p class="erklaerung">Die Wertemenge sammelt die <strong>y-Werte</strong>. Der größte y-Wert ist −2, also liegt der Hochpunkt bei y = −2 und die Parabel ist nach unten geöffnet (a &lt; 0). Über x<sub>S</sub> sagt W nichts.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="A2">
+    <p class="frage">Der Graph steigt für x ≤ 3 und fällt für x ≥ 3. Was folgt daraus?</p>
+    <div class="optionen">
+      <button data-richtig>x<sub>S</sub> = 3 und a &lt; 0</button>
+      <button>x<sub>S</sub> = 3 und a &gt; 0</button>
+      <button>y<sub>S</sub> = 3 und a &lt; 0</button>
+      <button>x<sub>S</sub> = −3 und a &lt; 0</button>
+    </div>
+    <p class="erklaerung">Erst bergauf, dann bergab: Bei x = 3 ist der höchste Punkt. Also x<sub>S</sub> = 3, und die Parabel ist nach unten geöffnet. Die Umkehrstelle ist immer der x-Wert des Scheitels.</p>
+  </div>
+
+  <h2><span class="nr">2</span>Term aus Bedingungen</h2>
+  <div class="kasten">
+    <span class="titel">Beispiel (wie S. 73/4b, andere Zahlen)</span>
+    <p>Gesucht: Parabel mit den Nullstellen 1 und 7 und dem größten Funktionswert 18.</p>
+    <ul class="rechnung">
+      <li>x<sub>S</sub> = (1 + 7) : 2 = 4, y<sub>S</sub> = 18, a &lt; 0 <span class="rand">Tabelle</span></li>
+      <li>f(x) = a(x − 4)² + 18 <span class="rand">nur a fehlt</span></li>
+      <li>f(7) = 0: a · 3² + 18 = 0 → 9a = −18 → a = −2 <span class="rand">Nullstelle als Punkt</span></li>
+      <li><strong>f(x) = −2(x − 4)² + 18</strong> <span class="rand">Probe: a &lt; 0 ✓</span></li>
+    </ul>
+  </div>
+  <p>Gib die Terme in Scheitelpunktform ein, z. B. <code>-2(x-4)^2+18</code>. Die allgemeine Form gilt auch.</p>
+
+  <div class="aufgabe eingabe" data-id="B1" data-loesung="f(x) = 2(x − 1)² − 18" data-muster="^\s*((f\s*\(\s*x\s*\)|y)\s*=\s*)?(\+?\s*2\s*[·*]?\s*\(\s*x\s*[−-]\s*1\s*\)\s*(²|\^\s*2)\s*[−-]\s*18|2\s*x\s*(²|\^\s*2)\s*[−-]\s*4\s*x\s*[−-]\s*16)\s*$">
+    <p class="frage">Die Parabel hat die Nullstellen −2 und 4 und den kleinsten Funktionswert −18.</p>
+    <p class="erklaerung">x<sub>S</sub> = (−2 + 4) : 2 = 1, y<sub>S</sub> = −18, a &gt; 0. f(x) = a(x − 1)² − 18. f(4) = 0: 9a − 18 = 0 → a = 2. <strong>f(x) = 2(x − 1)² − 18</strong> = 2x² − 4x − 16.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="B2" data-loesung="f(x) = −0,5(x − 2)² + 5" data-muster="^\s*((f\s*\(\s*x\s*\)|y)\s*=\s*)?([−-]\s*(0?[,.]5|½|1\s*/\s*2)\s*[·*]?\s*\(\s*x\s*[−-]\s*2\s*\)\s*(²|\^\s*2)\s*\+\s*5|[−-]\s*(0?[,.]5|½|1\s*/\s*2)\s*[·*]?\s*x\s*(²|\^\s*2)\s*\+\s*2\s*x\s*\+\s*3)\s*$">
+    <p class="frage">W = ]−∞; 5], der Graph ist symmetrisch zur Geraden x = 2 und schneidet die y-Achse bei 3.</p>
+    <p class="erklaerung">W → y<sub>S</sub> = 5 und a &lt; 0. Symmetrieachse → x<sub>S</sub> = 2. f(x) = a(x − 2)² + 5. f(0) = 3: 4a + 5 = 3 → a = −0,5. <strong>f(x) = −0,5(x − 2)² + 5</strong> = −0,5x² + 2x + 3.</p>
+  </div>
+
+  <div class="abkuerzung" data-wenn="B1,B2" data-ueberspringt="B3" data-ziel="b4">
+    <strong>B1 und B2 beide richtig.</strong> B3 ist dasselbe Prinzip mit Monotonie. Spring weiter zu B4, wenn du dir sicher bist.
+  </div>
+
+  <div class="aufgabe eingabe" data-id="B3" data-loesung="f(x) = (x + 3)²" data-muster="^\s*((f\s*\(\s*x\s*\)|y)\s*=\s*)?(1\s*[·*]?\s*)?(\(\s*x\s*\+\s*3\s*\)\s*(²|\^\s*2)(\s*\+\s*0)?|x\s*(²|\^\s*2)\s*\+\s*6\s*x\s*\+\s*9)\s*$">
+    <p class="frage">Eine verschobene Normalparabel fällt für x ≤ −3, steigt für x ≥ −3 und hat genau eine Nullstelle.</p>
+    <p class="erklaerung">Normalparabel → a = 1. Umkehrstelle → x<sub>S</sub> = −3. Genau eine Nullstelle → der Scheitel liegt auf der x-Achse, y<sub>S</sub> = 0. <strong>f(x) = (x + 3)²</strong> = x² + 6x + 9. Hier brauchst du gar keinen Punkt.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="B4" id="b4">
+    <p class="frage">Gesucht ist eine Funktion, die für x ≤ 2 steigt, für x ≥ 2 fällt und f(0) = 3 erfüllt. Welche passt?</p>
+    <div class="optionen">
+      <button data-richtig>f(x) = −(x − 2)² + 7</button>
+      <button>f(x) = (x − 2)² − 1</button>
+      <button>f(x) = −(x + 2)² + 7</button>
+      <button>f(x) = −(x − 2)² + 3</button>
+    </div>
+    <p class="erklaerung">Hochpunkt bei x = 2, also a &lt; 0 und (x − 2). f(0) = −4 + 7 = 3 ✓. Die zweite hat zwar f(0) = 3, ist aber nach oben geöffnet. Die letzte hat f(0) = −1. <strong>Hier gibt es viele richtige Antworten</strong>: Jedes a &lt; 0 geht, wenn du e passend wählst (4a + e = 3). In der Schulaufgabe reicht eine, aber mit Probe.</p>
+  </div>
+
+  <h2><span class="nr">3</span>Mit Parameter</h2>
+  <div class="aufgabe eingabe" data-id="C1" data-loesung="c = 12" data-muster="^\s*(c\s*=\s*)?12\s*$">
+    <p class="frage">f(x) = 3x² + 12x + c. Für welches c liegt der Scheitel auf der x-Achse?</p>
+    <p class="erklaerung">Scheitel auf der x-Achse heißt genau eine Nullstelle, also D = 0: 12² − 4 · 3 · c = 144 − 12c = 0 → <strong>c = 12</strong>. Oder über die Scheitelform: 3(x + 2)² − 12 + c, also y<sub>S</sub> = c − 12 = 0.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="C2">
+    <p class="frage">f(x) = −2x² + 6x + c. Kann der Scheitel für ein passendes c auf der y-Achse liegen?</p>
+    <div class="optionen">
+      <button data-richtig>Nein, x<sub>S</sub> = −b : (2a) = 1,5 hängt nicht von c ab.</button>
+      <button>Ja, für c = 0 liegt der Scheitel im Ursprung.</button>
+      <button>Ja, für c = 6 liegt der Scheitel auf der y-Achse.</button>
+      <button>Nein, weil die Parabel nach unten geöffnet ist.</button>
+    </div>
+    <p class="erklaerung">c verschiebt den Graphen nur nach oben oder unten. Der x-Wert des Scheitels bleibt x<sub>S</sub> = −6 : (−4) = 1,5. Auf der y-Achse läge er nur bei b = 0. Das ist S. 73/8b.</p>
+  </div>
+
+  <h2><span class="nr">4</span>Gleichung aus einem Text</h2>
+  <div class="kasten merke">
+    <span class="titel">In fünf Schritten</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li><strong>Variable festlegen:</strong> „x = Breite in cm“. Aufschreiben!</li>
+      <li><strong>Die andere Größe durch x ausdrücken:</strong> „Länge = x + 4“.</li>
+      <li><strong>Gleichung aus der zweiten Angabe:</strong> Fläche = Länge · Breite, Umfang = 2 · (Länge + Breite).</li>
+      <li><strong>Lösen</strong> (Normalform = 0, dann Formel oder Ausklammern).</li>
+      <li><strong>Prüfen und Antwortsatz:</strong> Negative Längen fallen weg. Beide Seiten angeben, mit Einheit.</li>
+    </ol>
+    <p class="klein">Bei „Teste dich!“ 9a hast du die Fläche als a² angesetzt. a² gilt nur beim Quadrat. Beim Rechteck ist es immer Länge · Breite.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="D1">
+    <p class="frage">Ein Rechteck ist 4 cm länger als breit und hat die Fläche 96 cm². Welche Gleichung passt (x = Breite)?</p>
+    <div class="optionen">
+      <button data-richtig>x · (x + 4) = 96</button>
+      <button>(x + 4)² = 96</button>
+      <button>x² + 4 = 96</button>
+      <button>2x + 2(x + 4) = 96</button>
+    </div>
+    <p class="erklaerung">Breite x, Länge x + 4, Fläche = Länge · Breite. Die letzte Gleichung wäre der Umfang.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="D2" data-loesung="8 cm und 12 cm" data-muster="^[^\d−-]*(8[^\d−-]+12|12[^\d−-]+8)[^\d−-]*$">
+    <p class="frage">Löse die Gleichung aus D1. Wie lang sind die Seiten? (z. B. <code>8 und 12</code>)</p>
+    <p class="erklaerung">x² + 4x − 96 = 0 → D = 16 + 384 = 400 → x = (−4 ± 20) : 2 → x = 8 oder x = −12. −12 fällt weg (Länge). <strong>Breite 8 cm, Länge 12 cm.</strong> Probe: 8 · 12 = 96 ✓</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="D3" data-loesung="5 cm und 12 cm" data-muster="^[^\d−-]*(5[^\d−-]+12|12[^\d−-]+5)[^\d−-]*$">
+    <p class="frage">Ein Rechteck hat den Umfang 34 cm und die Fläche 60 cm². Wie lang sind die Seiten? (Tipp: Aus dem Umfang folgt Länge + Breite = …)</p>
+    <p class="erklaerung">2(a + b) = 34 → a + b = 17 → b = 17 − a. Fläche: a(17 − a) = 60 → −a² + 17a − 60 = 0 → a² − 17a + 60 = 0 → D = 289 − 240 = 49 → a = (17 ± 7) : 2 = 12 oder 5. <strong>Die Seiten sind 12 cm und 5 cm.</strong> Beide Lösungen geben dasselbe Rechteck, nur gedreht. So geht S. 73/9b.</p>
+  </div>
+
+  <h2><span class="nr">5</span>Bogen und Wurf</h2>
+  <div class="aufgabe eingabe" data-id="E1" data-loesung="10 m" data-muster="^[^\d−-]*10([,.]0+)?[^\d]*$">
+    <p class="frage">Ein Torbogen hat die Form der Parabel y = −0,2x². Der Ursprung liegt im höchsten Punkt, der Bogen ist 5 m hoch. Wie breit ist er unten (in m)?</p>
+    <p class="erklaerung">Unten heißt 5 m unter dem Scheitel: −0,2x² = −5 → x² = 25 → x = ±5. Die Breite ist der Abstand der beiden Fußpunkte: 5 − (−5) = <strong>10 m</strong>. Im Trainer (Brücke, A7) war genau dieser Schritt „mal 2“ gefragt.</p>
+  </div>
+
+  <div class="kasten">
+    <span class="titel">Ein Wurf</span>
+    <p>Die Flugbahn eines Balls ist h(x) = −0,05x² + 0,8x + 1,8. Dabei ist x die Entfernung vom Abwurf und h die Höhe, beides in m.</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="E2" data-loesung="5 m (bei x = 8 m)" data-muster="^[^\d−-]*5([,.]0+)?(\s*m)?\s*$">
+    <p class="frage">Wie hoch fliegt der Ball höchstens (in m)? Quadratische Ergänzung auf dem Blatt.</p>
+    <p class="erklaerung">−0,05[x² − 16x − 36] = −0,05[(x − 8)² − 64 − 36] = −0,05[(x − 8)² − 100] = −0,05(x − 8)² + 5. Scheitel S(8 | 5): <strong>höchstens 5 m</strong>, nach 8 m. Probe: h(0) = −0,05 · 64 + 5 = 1,8 ✓ (Abwurfhöhe).</p>
+  </div>
+  <div class="aufgabe eingabe" data-id="E3" data-loesung="18 m" data-muster="^[^\d−-]*18([,.]0+)?[^\d]*$">
+    <p class="frage">Wie weit vom Abwurf kommt der Ball auf dem Boden auf (in m)?</p>
+    <p class="erklaerung">Boden heißt h(x) = 0: −0,05(x − 8)² + 5 = 0 → (x − 8)² = 100 → x − 8 = ±10 → x = 18 oder x = −2. −2 liegt hinter dem Werfer und fällt weg. <strong>18 m</strong>.</p>
+  </div>
+
+  <h2><span class="nr">6</span>Schulaufgabe: auf Papier</h2>
+  <p>Neues Blatt, 10 Minuten, alles mit Rechenweg. Erst danach die Musterlösung.</p>
+  <div class="kasten">
+    <span class="titel">Aufgabe</span>
+    <ul class="aufgabe-text">
+      <li><b>a)</b> Gib die Funktion f an, deren Graph die Wertemenge W = [−4; ∞[ hat, symmetrisch zur Geraden x = 1 ist und durch den Ursprung geht. Gib f auch in allgemeiner Form an.</li>
+      <li><b>b)</b> Berechne die Nullstellen von f möglichst geschickt.</li>
+      <li><b>c)</b> Gib das Monotonieverhalten von f an.</li>
+      <li><b>d)</b> Für welche Werte von k hat g(x) = f(x) + k keine Nullstelle? Begründe.</li>
+    </ul>
+  </div>
+  <div class="aufgabe eingabe" data-id="P1a" data-loesung="f(x) = 4(x − 1)² − 4 = 4x² − 8x" data-muster="^\s*((f\s*\(\s*x\s*\)|y)\s*=\s*)?(\+?\s*4\s*[·*]?\s*\(\s*x\s*[−-]\s*1\s*\)\s*(²|\^\s*2)\s*[−-]\s*4|4\s*x\s*(²|\^\s*2)\s*[−-]\s*8\s*x)\s*$">
+    <p class="frage">Trag dein f aus a) ein (eine der beiden Formen).</p>
+    <p class="erklaerung">f(x) = 4(x − 1)² − 4 = 4x² − 8x.</p>
+  </div>
+  <div class="aufgabe papier" data-id="P1" data-mindestens="6">
+    <p class="frage">Vergleiche dein ganzes Blatt mit der Musterlösung.</p>
+    <div class="musterloesung">
+      <p><strong>a)</strong> W = [−4; ∞[ → y<sub>S</sub> = −4, a &gt; 0. Symmetrieachse → x<sub>S</sub> = 1. Also f(x) = a(x − 1)² − 4.</p>
+      <ul class="rechnung">
+        <li>f(0) = 0: a · 1 − 4 = 0 → a = 4</li>
+        <li><strong>f(x) = 4(x − 1)² − 4</strong> = 4(x² − 2x + 1) − 4 = <strong>4x² − 8x</strong></li>
+      </ul>
+      <p><strong>b)</strong> Keine Zahl ohne x, also ausklammern:</p>
+      <ul class="rechnung">
+        <li>4x² − 8x = 0 → 4x(x − 2) = 0 → x = 0 oder x = 2, <strong>L = {0; 2}</strong></li>
+        <li class="klein">Kontrolle: Die Mitte von 0 und 2 ist 1 = x<sub>S</sub> ✓</li>
+      </ul>
+      <p><strong>c)</strong> a = 4 &gt; 0, Tiefpunkt bei x = 1: Der Graph <strong>fällt für x ∈ ]−∞; 1]</strong> und <strong>steigt für x ∈ [1; ∞[</strong>.</p>
+      <p><strong>d)</strong> g(x) = 4(x − 1)² − 4 + k hat den Scheitel S(1 | k − 4) und ist nach oben geöffnet. Keine Nullstelle, wenn der Scheitel über der x-Achse liegt: k − 4 &gt; 0, also <strong>k &gt; 4</strong>.</p>
+    </div>
+    <ul class="kernpunkte">
+      <li>a) x<sub>S</sub> = 1 und y<sub>S</sub> = −4 richtig aus den Bedingungen</li>
+      <li>a) a mit dem Ursprung bestimmt: a = 4</li>
+      <li>a) Allgemeine Form 4x² − 8x richtig ausmultipliziert</li>
+      <li>b) Ausgeklammert und Nullprodukt: L = {0; 2}</li>
+      <li>c) Fällt bis 1, steigt ab 1 (mit Intervallen oder in Worten)</li>
+      <li>d) Scheitel S(1 | k − 4) angegeben</li>
+      <li>d) k &gt; 4, begründet mit Scheitel über der x-Achse und a &gt; 0</li>
+    </ul>
+  </div>
+
+  <h2><span class="nr">7</span>Merkzettel</h2>
+  <div class="kasten">
+    <span class="titel">Merkzettel</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li>Ansatz immer f(x) = a(x − x<sub>S</sub>)² + y<sub>S</sub>. Bedingungen in die Tabelle übersetzen.</li>
+      <li>Nullstellen → Mitte = x<sub>S</sub>. Wertemenge, größter/kleinster Wert → y<sub>S</sub> und Vorzeichen von a.</li>
+      <li>Steigt/fällt → Umkehrstelle = x<sub>S</sub>.</li>
+      <li>a zuletzt mit einem Punkt: einsetzen, nach a auflösen.</li>
+      <li>Parameter: genau eine Nullstelle ⇔ D = 0. c ändert x<sub>S</sub> nie.</li>
+      <li>Textaufgaben: x festlegen, andere Größe durch x, Gleichung, lösen, negative Längen streichen, Antwortsatz mit Einheit.</li>
+      <li>Rechteck: Fläche = a · b, Umfang = 2(a + b). a² nur beim Quadrat.</li>
+    </ol>
+  </div>
+
+  <p class="klein"><strong>Zum Weiterüben auf Papier:</strong> im Schulbuch (Lambacher Schweizer 9) die „Teste dich!“-Kästen S. 55/9 (Brücke) und S. 62/23–24 (Gleichung, Rechteck), Lösungen ab S. 231. <strong>Zum Nachlesen:</strong> Buch S. 57–58 (Wertemenge und Monotonieverhalten), Strategie-Seite S. 218 „Aufstellen und Lösen einer Gleichung“. Vorher: <a href="0003-scheitelpunktform-mit-faktor.html">Lektion 2: Scheitelpunktform mit Faktor</a>. Danach: <a href="0005-probe-schulaufgabe.html">Probe-Schulaufgabe</a>.</p>
+
+  <div id="fortschritt"></div>
+
+  <div class="weiter">
+    <p><strong>Etwas unklar?</strong> Frag nach! Schreib deine Frage auf und gib sie deinen Eltern. Sie können sie an Claude weitergeben, und du bekommst eine Erklärung oder eine passende Übung.</p>
+  </div>
+</main>
+</body>
+</html>

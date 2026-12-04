@@ -38,7 +38,8 @@
  *   Nach zwei falschen Versuchen erscheint „Lösung zeigen“.
  *   Optional data-muster: regulärer Ausdruck (ohne Groß/klein), der auch ganze
  *   Antwortsätze gelten lässt, z. B. data-muster="^\D*82([,.]0+)?\s*(kg)?\D*$"
- *   für „Um 82 kg schwerer“.
+ *   für „Um 82 kg schwerer“. Optional data-hinweis: eigener Text bei falscher Antwort
+ *   (z. B. bei freien Sätzen, die nur über data-muster geprüft werden).
  *
  * 5) Zuordnen: Jeder Begriff bekommt eine der Kategorien aus data-kategorien.
  *   <div class="aufgabe zuordnen" data-id="Z1" data-kategorien="Ausgangsstoff|Produkt">
@@ -61,6 +62,12 @@
  *   Mit data-text-senden geht der geschriebene Text nach dem Auswerten mit in den
  *   Rückkanal (Feld „texte“, Spalte texte_json), egal ob richtig oder nicht. Nur für
  *   Aufgaben, bei denen der Elternteil das ausdrücklich will (Erzählen, seit 28.11.2026).
+ *   Stelle zeigen statt abhaken (seit Erzählen L7): <li data-beleg="Platzhalter">…</li>
+ *   bekommt statt des Häkchens ein Feld, in das die passende Stelle aus dem eigenen
+ *   Text kopiert wird. Erfüllt nur, wenn die Stelle wörtlich im Text steht (ohne Groß/
+ *   klein, Leerzeichen und Art der Anführungszeichen) und, falls angegeben, zu
+ *   data-beleg-muster passt (regulärer Ausdruck, ohne Groß/klein). data-beleg-hinweis
+ *   erklärt, was nicht passt.
  *
  * 7) Energiestufenmodell bauen: Elektronen mit + und − auf die Stufen setzen.
  *   <div class="aufgabe stufen" data-id="E1" data-loesung="2,8,1" data-stufen="4">
@@ -709,7 +716,7 @@
       r.className = "rueckmeldung nein";
       r.textContent = kleinGleich
         ? "Fast! Achte auf die Groß- und Kleinschreibung."
-        : "Nicht ganz. Geh es noch einmal Schritt für Schritt durch und probier es nochmal.";
+        : aufgabe.dataset.hinweis || "Nicht ganz. Geh es noch einmal Schritt für Schritt durch und probier es nochmal.";
       if (fehlversuche >= 2 && !aufgabe.querySelector(".zeige-loesung")) {
         const zeige = el("button", "zeige-loesung", "Lösung zeigen");
         zeige.type = "button";
@@ -848,11 +855,29 @@
     }
     aufgabe.insertBefore(zeige, kern);
 
+    const mitBeleg = punkte.some((p) => p.hasAttribute("data-beleg"));
     const anleitung = el("p", "klein",
-      mindestens < punkte.length
+      mitBeleg
+        ? "Zeig die Stelle: Kopiere den passenden Satz oder das Wort aus deinem Text in das Feld darunter. Es zählt nur, was wirklich in deinem Text steht."
+        : mindestens < punkte.length
         ? "Hake ab, was in deiner Antwort vorkommt. Du brauchst mindestens " + mindestens + "."
         : "Hake ab, was in deiner Antwort vorkommt. Sei ehrlich zu dir!");
+    const gleich = (t) => String(t).replace(/[„“”"«»]/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
     const kaesten = punkte.map((p) => {
+      if (p.hasAttribute("data-beleg")) {
+        const label = el("label", "beleg");
+        label.appendChild(el("span", "", p.textContent.trim()));
+        p.textContent = "";
+        const beleg = el("input");
+        beleg.type = "text";
+        beleg.autocomplete = "off";
+        beleg.spellcheck = false;
+        beleg.setAttribute("autocapitalize", "off");
+        beleg.placeholder = p.dataset.beleg || "Kopiere die Stelle aus deinem Text hierher";
+        label.appendChild(beleg);
+        p.appendChild(label);
+        return beleg;
+      }
       const label = el("label");
       const kasten = el("input");
       kasten.type = "checkbox";
@@ -869,18 +894,32 @@
     // Der Freitext wird nur auf dem Gerät gespeichert (localStorage), nie gesendet.
     registriere(aufgabe,
       () => {
-        const haken = kaesten.map((k) => k.checked);
+        const haken = kaesten.map((k) => (k.type === "checkbox" ? k.checked : k.value));
         return feld.value || gezeigt ? { text: feld.value, gezeigt, haken, ausgewertet } : null;
       },
       (st) => {
         feld.value = String(st.text || "");
         aktualisiere();
         if (st.gezeigt) zeige.click();
-        (st.haken || []).forEach((h, i) => { if (kaesten[i]) kaesten[i].checked = !!h; });
+        (st.haken || []).forEach((h, i) => {
+          if (!kaesten[i]) return;
+          if (kaesten[i].type === "checkbox") kaesten[i].checked = !!h;
+          else kaesten[i].value = typeof h === "string" ? h : "";
+        });
         if (st.gezeigt && st.ausgewertet) auswerten.click();
       });
     feld.addEventListener("input", merke);
-    kaesten.forEach((k) => k.addEventListener("change", merke));
+    kaesten.forEach((k) => k.addEventListener(k.type === "checkbox" ? "change" : "input", merke));
+
+    // Grund, warum ein Beleg nicht zählt ("" = zählt).
+    function belegGrund(p, k) {
+      const b = gleich(k.value);
+      if (b.length < 2) return "Hier fehlt noch die Stelle aus deinem Text.";
+      if (!gleich(feld.value).includes(b)) return "Das steht so nicht in deinem Text. Kopiere genau.";
+      const m = p.dataset.belegMuster && new RegExp(p.dataset.belegMuster, "i");
+      if (m && !m.test(k.value.trim())) return p.dataset.belegHinweis || "Diese Stelle passt noch nicht zum Punkt.";
+      return "";
+    }
 
     zeige.addEventListener("click", () => {
       if (feld.value.trim().length < 8) {
@@ -905,13 +944,20 @@
 
     auswerten.addEventListener("click", () => {
       ausgewertet = true;
-      const fehlt = punkte.filter((p, i) => !kaesten[i].checked).map((p) => p.textContent.trim());
+      const erfuellt = punkte.map((p, i) => {
+        const k = kaesten[i];
+        if (k.type === "checkbox") return k.checked;
+        const grund = belegGrund(p, k);
+        if (grund) p.appendChild(el("p", "beleg-grund", grund));
+        return !grund;
+      });
+      const fehlt = punkte.filter((p, i) => !erfuellt[i]).map((p) => p.textContent.trim());
       const ok = punkte.length - fehlt.length >= mindestens;
       kaesten.forEach((k) => (k.disabled = true));
       auswerten.disabled = true;
       aufgabe.classList.add("geloest");
       if (!ok) aufgabe.classList.add("nicht-ganz");
-      punkte.forEach((p, i) => { if (!kaesten[i].checked) p.classList.add("fehlt"); });
+      punkte.forEach((p, i) => { if (!erfuellt[i]) p.classList.add("fehlt"); });
       r.className = ok ? "rueckmeldung ok" : "rueckmeldung nein";
       r.textContent = ok
         ? "Stark! Deine Antwort hat alles Wichtige."

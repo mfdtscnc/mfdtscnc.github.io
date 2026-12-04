@@ -217,6 +217,9 @@ button { font: inherit; color: inherit; }
 .kernpunkte label { display: flex; gap: .5rem; align-items: flex-start; cursor: pointer; padding: .35rem .5rem; border-radius: 6px; background: var(--info-bg); }
 .kernpunkte input { width: 1.2rem; height: 1.2rem; margin-top: .15rem; flex: none; }
 .kernpunkte li.fehlt label { background: var(--falsch-bg); }
+.kernpunkte label.beleg { flex-direction: column; gap: .3rem; cursor: default; }
+.kernpunkte label.beleg input { width: 100%; height: auto; margin: 0; padding: .4rem .5rem; font: inherit; font-family: var(--serif); border: 1px solid var(--linie); border-radius: 6px; background: var(--papier); }
+.kernpunkte .beleg-grund { margin: .2rem .5rem 0; font-family: var(--sans); font-size: .85rem; color: var(--falsch); }
 .aufgabe.geloest.nicht-ganz { border-color: var(--falsch); }
 
 /* Wortgleichung: <div class="gleichung"><span class="stoff">…</span><span class="op">+</span>…<span class="pfeil" data-oben="Licht" data-unten="Blattgrün"></span>…</div> */
@@ -354,3 +357,17 @@ details.abruf[open] summary { margin-bottom: .4rem; }
 .abkuerzung p { margin: 0 0 .6rem; }
 .abkuerzung p.klein { margin: .5rem 0 0; }
 .aufgabe.uebersprungen { opacity: .45; }
+
+/* Erzählen: Rückmeldung zur Vorlektion (zwei Spalten) und Wortspeicher (seit L6/L7) */
+.rueckblick { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.rueckblick ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+.rueckblick li { margin: .25rem 0; }
+.wortspeicher { border: 2px dashed var(--akzent); border-radius: 10px; padding: .7rem .9rem; margin: 1rem 0; font-family: var(--sans); }
+.wortspeicher strong { color: var(--akzent); }
+.wortspeicher p { margin: .25rem 0; }
+.wortspeicher em { font-family: var(--serif); font-size: 1.05rem; }
+.arbeitsauftrag { border: 1.5px solid var(--tinte-2); border-radius: 6px; padding: .7rem 1rem; margin: 1rem 0; font-family: var(--sans); background: var(--papier); }
+.arbeitsauftrag .titel { display: block; font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tinte-2); margin-bottom: .3rem; }
+.arbeitsauftrag ol { margin: .3rem 0 0; padding-left: 1.3rem; }
+.arbeitsauftrag li { margin: .2rem 0; }
+@media (max-width: 560px) { .rueckblick { grid-template-columns: 1fr; } }

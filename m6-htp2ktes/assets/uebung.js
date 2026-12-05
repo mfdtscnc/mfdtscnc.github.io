@@ -68,6 +68,8 @@
  *   klein, Leerzeichen und Art der Anführungszeichen) und, falls angegeben, zu
  *   data-beleg-muster passt (regulärer Ausdruck, ohne Groß/klein). data-beleg-hinweis
  *   erklärt, was nicht passt.
+ *   Abgelehnte Belege gehen mit Grund in die Fehlernotiz, der eingetragene Text nur
+ *   bei data-text-senden.
  *
  * 7) Energiestufenmodell bauen: Elektronen mit + und − auf die Stufen setzen.
  *   <div class="aufgabe stufen" data-id="E1" data-loesung="2,8,1" data-stufen="4">
@@ -944,14 +946,23 @@
 
     auswerten.addEventListener("click", () => {
       ausgewertet = true;
+      // Namen der Punkte vor dem Anhängen der Begründungen lesen.
+      const namen = punkte.map((p) => p.textContent.trim());
+      const textSenden = aufgabe.hasAttribute("data-text-senden");
+      const zusatz = [];
       const erfuellt = punkte.map((p, i) => {
         const k = kaesten[i];
         if (k.type === "checkbox") return k.checked;
         const grund = belegGrund(p, k);
-        if (grund) p.appendChild(el("p", "beleg-grund", grund));
+        if (grund) {
+          p.appendChild(el("p", "beleg-grund", grund));
+          // Eingetragenen Beleg mitsenden, aber nur, wenn der Text ohnehin gesendet wird.
+          const wert = k.value.trim().replace(/\s+/g, " ").slice(0, 120);
+          zusatz[i] = " (" + (textSenden && wert ? "eingetragen: „" + wert + "“, " : "") + grund.replace(/\.$/, "") + ")";
+        }
         return !grund;
       });
-      const fehlt = punkte.filter((p, i) => !erfuellt[i]).map((p) => p.textContent.trim());
+      const fehlt = punkte.map((p, i) => (erfuellt[i] ? null : namen[i] + (zusatz[i] || ""))).filter(Boolean);
       const ok = punkte.length - fehlt.length >= mindestens;
       kaesten.forEach((k) => (k.disabled = true));
       auswerten.disabled = true;

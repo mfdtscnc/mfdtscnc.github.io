@@ -70,6 +70,7 @@
  *   erklärt, was nicht passt.
  *   Abgelehnte Belege gehen mit Grund in die Fehlernotiz, der eingetragene Text nur
  *   bei data-text-senden.
+ *   Optional data-platzhalter: eigener Platzhaltertext im Schreibfeld (z. B. „1: …“).
  *
  * 7) Energiestufenmodell bauen: Elektronen mit + und − auf die Stufen setzen.
  *   <div class="aufgabe stufen" data-id="E1" data-loesung="2,8,1" data-stufen="4">
@@ -834,7 +835,7 @@
     const feld = el("textarea");
     feld.rows = 3;
     feld.setAttribute("aria-label", "Deine Antwort");
-    feld.placeholder = "Schreib deine Antwort in ganzen Sätzen.";
+    feld.placeholder = aufgabe.dataset.platzhalter || "Schreib deine Antwort in ganzen Sätzen.";
     const zeige = el("button", "pruefen", "Fertig – Lösung zeigen");
     zeige.type = "button";
     const r = rueckmeldung(aufgabe);

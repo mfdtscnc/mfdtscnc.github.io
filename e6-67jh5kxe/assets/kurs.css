@@ -371,3 +371,13 @@ details.abruf[open] summary { margin-bottom: .4rem; }
 .arbeitsauftrag ol { margin: .3rem 0 0; padding-left: 1.3rem; }
 .arbeitsauftrag li { margin: .2rem 0; }
 @media (max-width: 560px) { .rueckblick { grid-template-columns: 1fr; } }
+
+/* Erzählen: ganze Bildfolge auf einen Blick (seit L8), zwei Spalten, am Handy eine */
+.bildfolge { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1rem 0; }
+.bildfolge .bildkarte { margin: 0; }
+.bildfolge figcaption { font-size: .88rem; }
+.geruest { display: grid; grid-template-columns: 8.5rem 1fr; gap: .35rem .9rem; margin: 1rem 0; font-family: var(--sans); }
+.geruest > dt { font-weight: 700; }
+.geruest > dt small { display: block; font-weight: 400; color: var(--tinte-2); }
+.geruest > dd { margin: 0; font-family: var(--serif); font-size: 1.04rem; border-bottom: 1px solid var(--linie); padding-bottom: .35rem; }
+@media (max-width: 560px) { .bildfolge, .geruest { grid-template-columns: 1fr; } }

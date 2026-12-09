@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Energie bilanzieren – Physik 9</title>
+<link rel="stylesheet" href="../assets/kurs.css">
+<script src="../assets/uebung.js" defer></script>
+<style>
+  .skizze { display: block; max-width: 26rem; margin: .8rem auto; color: var(--tinte); }
+  .skizze text { font-family: var(--sans); font-size: 13px; fill: currentColor; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kurs"><a href="../index.html">Physik 9 · Kapitel 1: Energie</a> · Lektion 2 · ca. 40 Minuten</p>
+  <h1>Energie bilanzieren</h1>
+  <p class="untertitel">Fast jede Rechenaufgabe im Kapitel ist dieselbe Aufgabe in neuer Verkleidung: Energie vorher = Energie nachher.</p>
+
+  <p class="mission"><strong>Dein Gewinn:</strong> Du löst Aufgaben wie Achterbahn, Pendel, Wurf, Feder und Bungee mit einem festen Schema in sieben Schritten. Auf dem Bungee-Blatt (Aufgaben zu 1.4) ist bei a) der Ansatz D = m · g · … zu sehen. Warum der am tiefsten Punkt nicht gilt, klärt Teil 4.</p>
+
+  <p>Rechne auf einem Blatt mit, Taschenrechner erlaubt, g = 9,81 m/s².</p>
+
+  <h2><span class="nr">1</span>Das Schema</h2>
+  <div class="kasten merke">
+    <span class="titel">Energie bilanzieren in sieben Schritten</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li><strong>Skizze</strong> mit den Zuständen ①, ②, ③ …</li>
+      <li><strong>Nullniveau</strong> h = 0 festlegen, am besten am tiefsten Punkt.</li>
+      <li><strong>Energieformen</strong> an jeden Zustand schreiben (Ruhe → kein E<sub>kin</sub>, h = 0 → kein E<sub>pot</sub>).</li>
+      <li><strong>Energiegleichung</strong>: E<sub>ges,1</sub> = E<sub>ges,2</sub>, z. B. m · g · h<sub>1</sub> = ½ · m · v<sub>2</sub>².</li>
+      <li><strong>Allgemein nach der gesuchten Größe auflösen.</strong> Oft kürzt sich m heraus.</li>
+      <li><strong>Werte in SI-Einheiten einsetzen</strong>, ausrechnen.</li>
+      <li><strong>Sinnvoll runden</strong>, Einheit, Antwortsatz.</li>
+    </ol>
+  </div>
+  <div class="kasten">
+    <span class="titel">Zwei Formeln, die du dir dabei herleiten kannst</span>
+    <p>Aus m · g · h = ½ · m · v² (m kürzt sich, mal 2, Wurzel):</p>
+    <p class="formel-block">v = √(2 · g · h) &nbsp;&nbsp;und umgekehrt&nbsp;&nbsp; h = v² : (2 · g)</p>
+    <p class="klein">Herleiten statt nur hinschreiben: „Leite eine Gleichung her …“ (Aufgabenblatt 1.4, Aufg. 1b) gibt eigene Punkte. Steht zwischen Start und Ziel ein Höhenunterschied, gilt h = h<sub>1</sub> − h<sub>2</sub> (Skript S. 10, alternativer Lösungsweg).</p>
+  </div>
+
+  <h2><span class="nr">2</span>Den Ansatz finden</h2>
+  <div class="kasten">
+    <span class="titel">Situation</span>
+    <p>Ein Ball wird aus 1,5 m Höhe über dem Boden senkrecht nach oben geworfen und erreicht eine maximale Höhe von 6,5 m über dem Boden. Nullniveau: der Boden. Luftwiderstand vernachlässigen.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="B1">
+    <p class="frage">Welche Energiegleichung passt, um die Abwurfgeschwindigkeit v<sub>0</sub> zu berechnen?</p>
+    <div class="optionen">
+      <button data-richtig>½ m v<sub>0</sub>² + m g · 1,5 m = m g · 6,5 m</button>
+      <button>½ m v<sub>0</sub>² = m g · 6,5 m</button>
+      <button>m g · 1,5 m = ½ m v<sub>0</sub>² + m g · 6,5 m</button>
+      <button>½ m v<sub>0</sub>² = m g · (6,5 m + 1,5 m)</button>
+    </div>
+    <p class="erklaerung">Beim Abwurf (①) hat der Ball schon Lageenergie, weil er 1,5 m über dem Nullniveau ist, <strong>und</strong> kinetische Energie. Oben (②) ist er kurz in Ruhe: nur Lageenergie. Die zweite Gleichung vergisst die Abwurfhöhe. Gleichwertig: Nullniveau auf Abwurfhöhe legen, dann ½ m v<sub>0</sub>² = m g · 5,0 m.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="B2" data-loesung="9,9 m/s" data-muster="^\s*(v\S*\s*=\s*)?9[,.]9\d*\s*(m\s*/\s*s)?\s*$">
+    <p class="frage">Berechne v<sub>0</sub> (in m/s, eine Nachkommastelle).</p>
+    <p class="erklaerung">m kürzt sich: ½ v<sub>0</sub>² = g · (6,5 m − 1,5 m) → v<sub>0</sub> = √(2 · 9,81 m/s² · 5,0 m) = √98,1 m/s ≈ <strong>9,9 m/s</strong>. Wie Aufgabenblatt 1.4, Aufg. 5b.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="B3" data-loesung="7,0 m/s" data-muster="^\s*(v\S*\s*=\s*)?7([,.]0\d*)?\s*(m\s*/\s*s)?\s*$" data-hinweis="Zustand ① ist der Abwurf (1,5 m, v₀), Zustand ② die Höhe 4,0 m mit E_pot und E_kin.">
+    <p class="frage">Wie schnell ist der Ball in 4,0 m Höhe über dem Boden (auf dem Weg nach oben)?</p>
+    <p class="erklaerung">Am einfachsten vom höchsten Punkt aus: Von 6,5 m bis 4,0 m fällt er 2,5 m. v = √(2 · 9,81 · 2,5) m/s = √49,05 m/s ≈ <strong>7,0 m/s</strong>. Mit ① und ② geht es genauso: ½ v² = ½ v<sub>0</sub>² − g · 2,5 m. Auf dem Rückweg hat er in 4,0 m Höhe übrigens wieder 7,0 m/s, nur nach unten.</p>
+  </div>
+
+  <div class="abkuerzung" data-wenn="B1,B2,B3" data-ueberspringt="B4,B5" data-ziel="teil3">
+    <strong>B1 bis B3 richtig.</strong> Der Ansatz sitzt. Spring weiter zur Achterbahn, wenn du willst.
+  </div>
+
+  <div class="aufgabe eingabe" data-id="B4" data-loesung="2,0 m/s" data-muster="^\s*(v\S*\s*=\s*)?(1[,.]98\d*|2([,.]0+)?)\s*(m\s*/\s*s)?\s*$">
+    <p class="frage">Die Kugel eines Fadenpendels wird 20 cm hoch ausgelenkt und losgelassen. Wie groß ist ihre Höchstgeschwindigkeit (in m/s)?</p>
+    <p class="erklaerung">Am schnellsten ist sie im tiefsten Punkt (dort Nullniveau, alles E<sub>kin</sub>). v = √(2 · 9,81 m/s² · 0,20 m) ≈ <strong>2,0 m/s</strong>. Achtung: 20 cm = 0,20 m.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="B5" data-loesung="80 cm" data-muster="^\s*(h\S*\s*=\s*)?(80([,.]0+)?\s*cm|0[,.]80?\s*m)\s*$" data-hinweis="Mit Einheit. Erinnerung an Lektion 1: v steht im Quadrat.">
+    <p class="frage">Wie hoch muss man die Kugel auslenken, damit sie unten doppelt so schnell ist?</p>
+    <p class="erklaerung">h = v² : (2g). Doppeltes v → vierfaches v² → vierfache Höhe: 4 · 20 cm = <strong>80 cm</strong>. Wie Aufgabenblatt 1.4, Aufg. 2b und 3b („nur die Hälfte der Geschwindigkeit“ → ein Viertel der Höhe).</p>
+  </div>
+
+  <h2 id="teil3"><span class="nr">3</span>Achterbahn mit Looping</h2>
+  <svg class="skizze" viewBox="0 0 400 170" role="img" aria-label="Achterbahn: Start oben links in 40 m Höhe, Abfahrt ins Tal, dann ein Looping, dessen höchster Punkt 18 m hoch liegt.">
+    <path d="M20 30 C 90 30, 120 150, 200 150 L 330 150" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <circle cx="290" cy="109" r="41" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <line x1="10" y1="150" x2="390" y2="150" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/>
+    <circle cx="22" cy="30" r="5" fill="currentColor"/><text x="32" y="25">① Start, in Ruhe</text>
+    <circle cx="290" cy="68" r="5" fill="currentColor"/><text x="300" y="60">③</text>
+    <circle cx="200" cy="150" r="5" fill="currentColor"/><text x="190" y="140">②</text>
+    <line x1="60" y1="30" x2="60" y2="150" stroke="currentColor" opacity=".6"/><text x="66" y="95">40 m</text>
+    <line x1="345" y1="68" x2="345" y2="150" stroke="currentColor" opacity=".6"/><text x="351" y="114">18 m</text>
+    <text x="14" y="166">h = 0</text>
+  </svg>
+  <p>Ein Wagen (m = 600 kg) startet aus der Ruhe in ① (40 m hoch), fährt durchs Tal ② und durch einen Looping, dessen höchster Punkt ③ 18 m hoch liegt. Reibung vernachlässigen.</p>
+
+  <div class="aufgabe eingabe" data-id="C1" data-loesung="20,8 m/s" data-muster="^\s*(v\S*\s*=\s*)?(20[,.](7[5-9]|8)\d*|21([,.]0+)?)\s*(m\s*/\s*s)?\s*$" data-hinweis="Im Punkt ③ hat der Wagen Lageenergie UND kinetische Energie. Welcher Höhenunterschied wurde in E_kin umgewandelt?">
+    <p class="frage">Wie schnell ist der Wagen im höchsten Punkt ③ des Loopings (in m/s)?</p>
+    <p class="erklaerung">E<sub>1</sub> = E<sub>3</sub>: m g h<sub>1</sub> = m g h<sub>3</sub> + ½ m v<sub>3</sub>² → v<sub>3</sub> = √(2 g (h<sub>1</sub> − h<sub>3</sub>)) = √(2 · 9,81 · 22) m/s ≈ <strong>20,8 m/s</strong> (≈ 75 km/h). Genau die Musteraufgabe auf Skript S. 10.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="C2">
+    <p class="frage">Ein voll besetzter Wagen hat 900 kg statt 600 kg. Was gilt dann für v<sub>3</sub>?</p>
+    <div class="optionen">
+      <button data-richtig>gleich groß, weil sich m in der Gleichung kürzt</button>
+      <button>größer, weil der schwere Wagen mehr Energie hat</button>
+      <button>kleiner, weil der schwere Wagen träger ist</button>
+      <button>nicht bestimmbar, weil die Reibung dann fehlt</button>
+    </div>
+    <p class="erklaerung">Der schwere Wagen hat zwar mehr Energie, aber jede Energieform wächst im gleichen Verhältnis mit m. In der Gleichung steht m auf jeder Seite in jedem Summanden, also kürzt es sich. Deshalb fragt Aufg. 8c auf dem Aufgabenblatt: „ob ein Stein gleicher Masse verwendet werden muss“: nein.</p>
+  </div>
+
+  <h2><span class="nr">4</span>Federn: Spannenergie in der Bilanz</h2>
+  <div class="kasten">
+    <span class="titel">Situation</span>
+    <p>Eine Kugel (m = 20 g) liegt auf einer senkrechten Feder (D = 800 N/m), die um 4,0 cm zusammengedrückt ist. Die Feder wird freigegeben und schießt die Kugel senkrecht nach oben. Nullniveau: dort, wo die Kugel die Feder verlässt. Den kurzen Federweg selbst vernachlässigen.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="D1" data-loesung="3,3 m" data-muster="^\s*(h\S*\s*=\s*)?3[,.](2[5-9]|3)\d*\s*m?\s*$">
+    <p class="frage">Wie hoch fliegt die Kugel (in m)?</p>
+    <p class="erklaerung">E<sub>sp</sub> = ½ · 800 N/m · (0,04 m)² = 0,64 J. Oben: E<sub>sp,1</sub> = E<sub>pot,2</sub> → h = E<sub>sp</sub> : (m g) = 0,64 J : (0,02 kg · 9,81 m/s²) ≈ <strong>3,3 m</strong>.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="D2" data-loesung="8,0 m/s" data-muster="^\s*(v\S*\s*=\s*)?8([,.]0+)?\s*(m\s*/\s*s)?\s*$">
+    <p class="frage">Mit welcher Geschwindigkeit verlässt sie die Feder (in m/s)?</p>
+    <p class="erklaerung">E<sub>sp</sub> = E<sub>kin</sub>: ½ D s² = ½ m v² → v = √(D · s² : m) = √(2 · 0,64 J : 0,02 kg) = √64 m/s = <strong>8,0 m/s</strong>. Hier kürzt sich m <strong>nicht</strong>, weil die Spannenergie nicht von m abhängt.</p>
+  </div>
+
+  <div class="kasten warnung">
+    <span class="titel">Bungee: die Falle</span>
+    <p>F = D · s gilt nur, wenn der Körper <strong>ruhig hängt</strong> (Kräftegleichgewicht, Lektion 1). Im tiefsten Punkt eines Bungee-Sprungs ist die Springerin zwar kurz in Ruhe, aber das Seil zieht sie stärker nach oben, als die Gewichtskraft nach unten zieht: Sie wird gerade umgekehrt. Kein Gleichgewicht, also <strong>Energiebilanz</strong> statt Kraftgleichung.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="D3">
+    <p class="frage">Bungee: Absprung oben in Ruhe, ungedehnte Seillänge 20 m, tiefster Punkt 50 m unter der Brücke. Nullniveau im tiefsten Punkt. Welche Gleichung liefert D?</p>
+    <div class="optionen">
+      <button data-richtig>m · g · 50 m = ½ · D · (30 m)²</button>
+      <button>m · g = D · 30 m</button>
+      <button>m · g · 50 m = ½ · D · (50 m)²</button>
+      <button>m · g · 30 m = ½ · D · (30 m)²</button>
+    </div>
+    <p class="erklaerung">Oben: nur Lageenergie über die ganzen 50 m. Unten: in Ruhe, auf dem Nullniveau, nur Spannenergie. Gedehnt ist das Seil aber nur um 50 m − 20 m = 30 m. Die zweite Gleichung wäre das Kräftegleichgewicht, das hier nicht gilt. Die dritte nimmt die Fallhöhe als Dehnung, die vierte vergisst die ersten 20 m freien Fall.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="D4" data-loesung="76 N/m" data-muster="^\s*(D\s*=\s*)?7[56]([,.]\d+)?\s*(N\s*/\s*m)?\s*$">
+    <p class="frage">Die Springerin hat 70 kg. Berechne D (in N/m, ganze Zahl).</p>
+    <p class="erklaerung">D = 2 · m · g · h : s² = 2 · 70 kg · 9,81 m/s² · 50 m : (30 m)² ≈ <strong>76 N/m</strong>. Rechne zur Kontrolle das Bungee-Blatt a) noch einmal selbst. Dort muss 59 N/m herauskommen (Ansatz: m g · 45 m = ½ D (30 m)²).</p>
+  </div>
+
+  <h2><span class="nr">5</span>Probe-Aufgabe auf Papier</h2>
+  <p>Neues Blatt, 15 Minuten, alles mit Rechenweg nach dem Schema. Erst danach die Musterlösung.</p>
+  <div class="kasten">
+    <span class="titel">Aufgabe: Spielzeugrakete</span>
+    <p>Eine Spielzeugrakete (m = 25 g) steht auf einer Feder (D = 500 N/m), die um 4,0 cm gespannt ist. Die Abschussrampe steht auf einem Balkon 3,0 m über dem Boden. Die Rakete wird senkrecht nach oben geschossen. Reibung und den Federweg kannst du vernachlässigen.</p>
+    <ul class="aufgabe-text">
+      <li><b>a)</b> Beschreibe die Energieumwandlungen vom Abschuss bis zum höchsten Punkt. Lege dazu ein Nullniveau fest.</li>
+      <li><b>b)</b> Berechne die maximale Höhe über der Abschussstelle.</li>
+      <li><b>c)</b> Berechne die Geschwindigkeit der Rakete 1,0 m über der Abschussstelle.</li>
+      <li><b>d)</b> Die Rakete fällt am Balkon vorbei auf den Boden. Berechne die Aufprallgeschwindigkeit.</li>
+      <li><b>e)</b> Tim behauptet: „Spanne ich die Feder doppelt so weit, fliegt die Rakete doppelt so hoch.“ Beurteile Tims Aussage mithilfe einer Rechnung.</li>
+    </ul>
+  </div>
+
+  <div class="aufgabe papier" data-id="P1" data-mindestens="7">
+    <p class="frage">Vergleiche dein Blatt mit der Musterlösung und hake ehrlich ab.</p>
+    <div class="musterloesung">
+      <p><strong>a)</strong> Nullniveau: Abschussstelle. ① Feder gespannt, Rakete in Ruhe: nur E<sub>sp</sub>. Beim Verlassen der Feder: E<sub>sp</sub> ist vollständig in E<sub>kin</sub> umgewandelt. Beim Steigen wird E<sub>kin</sub> in E<sub>pot</sub> umgewandelt. ② Höchster Punkt, kurz in Ruhe: nur E<sub>pot</sub>.</p>
+      <p><strong>b)</strong></p>
+      <ul class="rechnung">
+        <li>E<sub>sp</sub> = ½ · 500 N/m · (0,04 m)² = 0,40 J</li>
+        <li>E<sub>sp,1</sub> = E<sub>pot,2</sub>: ½ D s² = m g h → h = ½ D s² : (m g)</li>
+        <li>h = 0,40 J : (0,025 kg · 9,81 m/s²) ≈ <strong>1,6 m</strong> über der Abschussstelle</li>
+      </ul>
+      <p><strong>c)</strong></p>
+      <ul class="rechnung">
+        <li>E<sub>sp,1</sub> = E<sub>pot</sub> + E<sub>kin</sub>: 0,40 J = 0,025 kg · 9,81 m/s² · 1,0 m + ½ · 0,025 kg · v²</li>
+        <li>½ · 0,025 kg · v² = 0,40 J − 0,245 J = 0,155 J</li>
+        <li>v = √(2 · 0,155 J : 0,025 kg) ≈ <strong>3,5 m/s</strong></li>
+      </ul>
+      <p><strong>d)</strong> Neues Nullniveau: der Boden (das darfst du für jede Teilaufgabe neu festlegen, du musst es nur dazuschreiben).</p>
+      <ul class="rechnung">
+        <li>E<sub>ges</sub> = E<sub>sp</sub> + m g · 3,0 m = 0,40 J + 0,736 J = 1,136 J</li>
+        <li>½ m v² = 1,136 J → v = √(2 · 1,136 J : 0,025 kg) ≈ <strong>9,5 m/s</strong></li>
+      </ul>
+      <p><strong>e)</strong> s' = 2s → E<sub>sp</sub>' = ½ D (2s)² = 4 · E<sub>sp</sub> = 1,6 J. h' = 1,6 J : (0,025 kg · 9,81 m/s²) ≈ 6,5 m = 4 · h. <strong>Tim liegt falsch:</strong> Die Rakete fliegt viermal so hoch, weil s in der Spannenergie im Quadrat steht.</p>
+    </div>
+    <ul class="kernpunkte">
+      <li>a) Nullniveau ausdrücklich festgelegt</li>
+      <li>a) Kette E<sub>sp</sub> → E<sub>kin</sub> → E<sub>pot</sub> mit Ruhe oben</li>
+      <li>b) E<sub>sp</sub> = 0,40 J mit s in m</li>
+      <li>b) Ansatz E<sub>sp</sub> = E<sub>pot</sub>, h ≈ 1,6 m</li>
+      <li>c) Ansatz mit E<sub>pot</sub> + E<sub>kin</sub> im Zustand 1,0 m</li>
+      <li>c) v ≈ 3,5 m/s</li>
+      <li>d) Die 3,0 m Balkonhöhe in die Bilanz einbezogen, v ≈ 9,5 m/s</li>
+      <li>e) Vierfache Energie, vierfache Höhe, Tim widerlegt mit Rechnung</li>
+      <li>Überall Einheiten mitgeführt und Antwortsätze geschrieben</li>
+    </ul>
+  </div>
+
+  <h2><span class="nr">6</span>Merkzettel</h2>
+  <div class="kasten">
+    <span class="titel">Merkzettel</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li>Skizze, Zustände nummerieren, Nullniveau hinschreiben.</li>
+      <li>Pro Zustand alle Energieformen: Ruhe → kein E<sub>kin</sub>; h = 0 → kein E<sub>pot</sub>; Feder entspannt → kein E<sub>sp</sub>.</li>
+      <li>E<sub>ges,1</sub> = E<sub>ges,2</sub>, erst allgemein umstellen, dann einsetzen.</li>
+      <li>v = √(2 g h), h = v² : (2g). Höhenunterschied h<sub>1</sub> − h<sub>2</sub>.</li>
+      <li>m kürzt sich nur, wenn keine Spannenergie dabei ist.</li>
+      <li>Bungee und Feder im Umkehrpunkt: Energiebilanz, nicht D · s = m · g. Dehnung s = Gesamtfall − Seillänge.</li>
+    </ol>
+  </div>
+
+  <p class="klein"><strong>Zum Weiterüben auf Papier:</strong> im Skript S. 13 die Achterbahn (Teil a ist genau dieses Schema; Kontrolle: v<sub>B</sub> ≈ 38 m/s) und auf dem Aufgabenblatt 1.4 die Aufgaben 3, 6 und 9, die ihr im Unterricht noch nicht gerechnet habt. <strong>Zum Nachlesen:</strong> LEIFIphysik, <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/energieerhaltung">Energieerhaltung</a> und <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/energieumwandlung">Energieumwandlung</a>. Alles auf einer Seite: <a href="../reference/energie-spickzettel.html">Spickzettel Energie</a>. Vorher: <a href="0001-formeln-und-einheiten.html">Lektion 1</a>.</p>
+
+  <div id="fortschritt"></div>
+
+  <div class="weiter">
+    <p><strong>Etwas unklar?</strong> Frag nach! Schreib deine Frage auf und gib sie deinen Eltern. Sie können sie an Claude weitergeben, und du bekommst eine Erklärung oder eine passende Übung.</p>
+  </div>
+</main>
+</body>
+</html>

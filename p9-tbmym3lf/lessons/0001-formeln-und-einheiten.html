@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Formeln, Einheiten, Energieformen – Physik 9</title>
+<link rel="stylesheet" href="../assets/kurs.css">
+<script src="../assets/uebung.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="kurs"><a href="../index.html">Physik 9 · Kapitel 1: Energie</a> · Lektion 1 · ca. 20 Minuten</p>
+  <h1>Formeln, Einheiten, Energieformen</h1>
+  <p class="untertitel">Das Werkzeug für alle Rechnungen im Kapitel. Wer hier sauber ist, verliert in der Probe keine Punkte an Einheiten.</p>
+
+  <p class="mission"><strong>Dein Gewinn:</strong> Du rechnest jede Angabe zuerst in SI-Einheiten um, kennst die drei mechanischen Energieformeln auswendig und weißt, was beim Verdoppeln passiert. Das brauchst du in jeder Aufgabe von Lektion 2 bis zur Probe.</p>
+
+  <p>Rechne auf einem Blatt mit. Taschenrechner ist erlaubt, g = 9,81 m/s² wie im Skript.</p>
+
+  <h2><span class="nr">1</span>Erst umrechnen, dann rechnen</h2>
+  <div class="kasten merke">
+    <span class="titel">SI-Einheiten (Skript S. 3)</span>
+    <table class="tabelle">
+      <tr><th>Größe</th><th>SI-Einheit</th><th>Typische Falle</th></tr>
+      <tr><td>Masse m</td><td>kg</td><td>125 g = 0,125 kg · 1,3 t = 1300 kg</td></tr>
+      <tr><td>Länge s, h</td><td>m</td><td>4,5 cm = 0,045 m · 1 dm = 0,1 m</td></tr>
+      <tr><td>Geschwindigkeit v</td><td>m/s</td><td>km/h <strong>: 3,6</strong> = m/s · m/s <strong>· 3,6</strong> = km/h</td></tr>
+      <tr><td>Kraft F</td><td>N = kg · m/s²</td><td>1 kN = 1000 N</td></tr>
+      <tr><td>Federhärte D</td><td>N/m</td><td>N/cm: mal 100</td></tr>
+      <tr><td>Energie, Arbeit E, W</td><td>J = N · m</td><td>1 kJ = 1000 J</td></tr>
+    </table>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="A1" data-loesung="20 m/s" data-muster="^\D*20([,.]0+)?\s*(m\s*/\s*s)?\s*$">
+    <p class="frage">Ein Auto fährt 72 km/h. Wie viel ist das in m/s?</p>
+    <p class="erklaerung">72 : 3,6 = <strong>20 m/s</strong>. Merkhilfe aus dem Skript: 18 km/h = 5 m/s. m/s ist die größere Einheit, also wird die Zahl kleiner.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="A2" data-loesung="27000 N/m" data-muster="^\s*(D\s*=\s*)?(27\s?000([,.]0+)?|27\s*k|2[,.]7\s*[·*x]\s*10\s*(\^\s*4|⁴))\s*(N\s*/\s*m)?\s*$" data-hinweis="Zwei Schritte: kN in N und dm in m. Teilen durch 0,1 m heißt mal 10.">
+    <p class="frage">Eine Feder hat die Härte D = 2,7 kN/dm (wie in Aufgabe 10 auf dem Aufgabenblatt 1.4). Wie viel N/m sind das?</p>
+    <p class="erklaerung">2,7 kN = 2700 N und 1 dm = 0,1 m. 2700 N : 0,1 m = <strong>27 000 N/m</strong>. Wer das vergisst, ist um den Faktor 10 000 daneben.</p>
+  </div>
+
+  <div class="abkuerzung" data-wenn="A1,A2" data-ueberspringt="A3" data-ziel="teil2">
+    <strong>A1 und A2 beide richtig.</strong> Einheiten sitzen. Spring weiter zu Teil 2, wenn du willst.
+  </div>
+
+  <div class="aufgabe mc" data-id="A3">
+    <p class="frage">Welche Einheit ist dasselbe wie 1 Joule?</p>
+    <div class="optionen">
+      <button data-richtig>1 N · m</button>
+      <button>1 N : m</button>
+      <button>1 kg · m/s</button>
+      <button>1 kg · m/s²</button>
+    </div>
+    <p class="erklaerung">1 J = 1 N · m = 1 kg · m²/s². N : m ist die Einheit der Federhärte, kg · m/s² ist ein Newton. Im Skript steht die Einheitenrechnung unter jeder Formel, z. B. [E<sub>kin</sub>] = 1 kg · m²/s² = 1 Nm = 1 J.</p>
+  </div>
+
+  <h2 id="teil2"><span class="nr">2</span>Energieformen und Umwandlungen</h2>
+  <p>Mechanische Energieformen: <strong>Lageenergie</strong> E<sub>pot</sub> (auch Höhenenergie E<sub>H</sub>), <strong>kinetische Energie</strong> E<sub>kin</sub> (Bewegungsenergie), <strong>Spannenergie</strong> E<sub>sp</sub>. Weitere: chemische, thermische, elektrische Energie, Strahlungs- und Kernenergie. Welche Formen ein Körper hat, hängt davon ab, wo du das <strong>Nullniveau</strong> (h = 0) festlegst.</p>
+
+  <div class="aufgabe zuordnen" data-id="B1" data-kategorien="nur Spannenergie|nur kinetische Energie|kinetische + Lageenergie|nur Lageenergie">
+    <p class="frage">Ein Pfeil wird mit einem Bogen senkrecht nach oben geschossen. Das Nullniveau liegt auf der Höhe, an der der Pfeil die Sehne verlässt. Welche mechanischen Energieformen hat das System (Bogen + Pfeil) in welchem Moment? Reibung vernachlässigen.</p>
+    <ul class="paare">
+      <li data-kategorie="nur Spannenergie">Bogen voll gespannt, Pfeil noch in Ruhe</li>
+      <li data-kategorie="nur kinetische Energie">Pfeil verlässt gerade die Sehne</li>
+      <li data-kategorie="kinetische + Lageenergie">Pfeil auf halbem Weg nach oben</li>
+      <li data-kategorie="nur Lageenergie">Pfeil im höchsten Punkt</li>
+      <li data-kategorie="kinetische + Lageenergie">Pfeil fällt zurück, ist auf halber Höhe</li>
+    </ul>
+    <p class="erklaerung">Im höchsten Punkt ist der Pfeil kurz in Ruhe, also E<sub>kin</sub> = 0. Beim Verlassen der Sehne ist h = 0, also E<sub>pot</sub> = 0. Dazwischen hat er beides. Genau so fragt das Aufgabenblatt 1.4 (Rennbahn a, Pogo-Stick a, Frosch a): „Gib für die Stellen ① bis ③ jeweils an …“</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="B2">
+    <p class="frage">Energieflussdiagramm eines Fahrraddynamos: kinetische Energie → <strong>Dynamo</strong> → ? Welcher Pfeil geht nach rechts, welcher nach unten?</p>
+    <div class="optionen">
+      <button data-richtig>rechts elektrische, unten thermische Energie</button>
+      <button>rechts thermische, unten elektrische Energie</button>
+      <button>rechts Strahlungsenergie, unten thermische Energie</button>
+      <button>rechts elektrische, unten kinetische Energie</button>
+    </div>
+    <p class="erklaerung">Der Dynamo ist der Energiewandler. Die gewollte Form (elektrische Energie) geht nach rechts weiter zur Lampe. Nach unten zeigt die <strong>entwertete Energie</strong>, meistens thermische Energie E<sub>th</sub> durch Reibung (Skript S. 5).</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="B3">
+    <p class="frage">Niklas rollt in der Halfpipe von einer Seite los und kommt auf der anderen Seite nicht mehr ganz hoch. Welche Erklärung ist physikalisch richtig?</p>
+    <div class="optionen">
+      <button data-richtig>Ein Teil wurde in thermische Energie umgewandelt.</button>
+      <button>Ein Teil der Energie wurde durch Reibung vernichtet.</button>
+      <button>Die Gesamtenergie im System hat leider abgenommen.</button>
+      <button>Ein Teil steckt noch als Lageenergie im Brett.</button>
+    </div>
+    <p class="erklaerung"><strong>Energieerhaltungssatz:</strong> In einem abgeschlossenen System bleibt die Gesamtenergie erhalten. Energie kann nicht vernichtet und nicht aus dem Nichts erzeugt werden, nur umgewandelt. „Verloren“ geht sie nur für den gewollten Zweck: Sie ist als E<sub>th</sub> entwertet. Das Wort „vernichtet“ kostet in der Probe den Punkt.</p>
+  </div>
+
+  <h2><span class="nr">3</span>Die drei Formeln</h2>
+  <div class="kasten merke">
+    <span class="titel">Mechanische Energieformen (Skript S. 7–9)</span>
+    <p class="formel-block">E<sub>pot</sub> = m · g · h &nbsp;&nbsp;·&nbsp;&nbsp; E<sub>kin</sub> = ½ · m · v² &nbsp;&nbsp;·&nbsp;&nbsp; E<sub>sp</sub> = ½ · D · s²</p>
+    <p class="klein">h: Höhe über dem Nullniveau · v: Geschwindigkeit in m/s · D: Federhärte · s: Auslenkung aus der Ruhelage (nicht die Länge der Feder!)</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="C1" data-loesung="135 kJ" data-muster="^\s*(E\S*\s*=\s*)?(135\s?000([,.]0+)?\s*J|135([,.]0+)?\s*kJ)\s*$" data-hinweis="Mit Einheit eingeben (J oder kJ). Hast du v zuerst in m/s umgerechnet?">
+    <p class="frage">Ein Auto (m = 1,2 t) fährt mit 54 km/h. Berechne seine kinetische Energie (mit Einheit).</p>
+    <p class="erklaerung">m = 1200 kg, v = 54 : 3,6 = 15 m/s. E<sub>kin</sub> = ½ · 1200 kg · (15 m/s)² = ½ · 1200 · 225 J = <strong>135 000 J = 135 kJ</strong>. Ohne Umrechnung käme 1 749 600 J heraus, fast das 13-Fache.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="C2" data-loesung="0,18 J" data-muster="^\s*(E\S*\s*=\s*)?0[,.]18\s*J?\s*$" data-hinweis="s zuerst in m umrechnen, dann quadrieren.">
+    <p class="frage">Eine Feder (D = 400 N/m) wird um 3,0 cm zusammengedrückt. Wie viel Spannenergie steckt in ihr (in J)?</p>
+    <p class="erklaerung">s = 0,03 m. E<sub>sp</sub> = ½ · 400 N/m · (0,03 m)² = 200 · 0,0009 J = <strong>0,18 J</strong>.</p>
+  </div>
+
+  <div class="kasten">
+    <span class="titel">Was passiert beim Verdoppeln?</span>
+    <p>Steht eine Größe <strong>im Quadrat</strong> in der Formel, wirkt sich ihre Verdopplung vierfach aus. Steht sie einfach drin, doppelt. So rechnet das Skript S. 8 Aufgabe 2 („Untersuche, wie sich die Aufprallgeschwindigkeit verändert …“).</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="C3">
+    <p class="frage">Ein Radfahrer fährt doppelt so schnell wie vorher. Seine kinetische Energie ist dann …</p>
+    <div class="optionen">
+      <button data-richtig>viermal so groß, weil v im Quadrat steht.</button>
+      <button>doppelt so groß, weil v doppelt so groß ist.</button>
+      <button>gleich groß, weil die Masse gleich bleibt.</button>
+      <button>√2-mal so groß, weil man die Wurzel zieht.</button>
+    </div>
+    <p class="erklaerung">E<sub>kin</sub> = ½ m (2v)² = ½ m · 4v² = 4 · E<sub>kin</sub>. Deshalb ist der Bremsweg bei doppelter Geschwindigkeit etwa viermal so lang.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="C4">
+    <p class="frage">Ein Ball fällt aus der doppelten Höhe. Wie ändert sich seine Aufprallgeschwindigkeit (ohne Luftwiderstand)?</p>
+    <div class="optionen">
+      <button data-richtig>Sie wird √2-mal so groß, also etwa 1,41-mal.</button>
+      <button>Sie wird doppelt so groß wie bei der halben Höhe.</button>
+      <button>Sie wird viermal so groß wie bei der halben Höhe.</button>
+      <button>Sie bleibt gleich, nur die Fallzeit wird länger.</button>
+    </div>
+    <p class="erklaerung">Doppelte Höhe → doppelte Lageenergie → doppelte kinetische Energie unten. Wegen v² braucht es aber nur √2-fache Geschwindigkeit: v = √(2 · g · h), also v' = √(2 · g · 2h) = √2 · v. Das ist die Rechnung unten auf Skript S. 8.</p>
+  </div>
+
+  <h2><span class="nr">4</span>Federn und Kräftegleichgewicht</h2>
+  <div class="kasten merke">
+    <span class="titel">Hooke’sches Gesetz (Skript S. 9)</span>
+    <p class="formel-block">F = D · s</p>
+    <p>Hängt ein Körper <strong>ruhig</strong> an der Feder, gilt Kräftegleichgewicht: Federkraft = Gewichtskraft, also D · s = m · g.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="C5" data-loesung="3,9 cm" data-muster="^\s*(s\s*=\s*)?(3[,.]9\d*\s*cm|0[,.]039\d*\s*m|39([,.]\d+)?\s*mm|4([,.]0)?\s*cm)\s*$" data-hinweis="Mit Einheit eingeben, z. B. in cm. F = m · g, dann s = F : D.">
+    <p class="frage">An eine Feder (D = 50 N/m) wird ein Massestück mit 200 g gehängt. Um wie viel dehnt sich die Feder?</p>
+    <p class="erklaerung">F<sub>G</sub> = 0,2 kg · 9,81 m/s² = 1,962 N. s = F : D = 1,962 N : 50 N/m = 0,039 m ≈ <strong>3,9 cm</strong>. Wie auf Skript S. 9 a).</p>
+  </div>
+
+  <div class="aufgabe selbst" data-id="S1" data-mindestens="3">
+    <p class="frage">Erläutere den Begriff Kräftegleichgewicht an der Situation aus C5. Schreib erst, dann hake ab.</p>
+    <ul class="kernpunkte">
+      <li>Die beiden Kräfte genannt: Federkraft und Gewichtskraft</li>
+      <li>entgegengesetzt gerichtet (Federkraft nach oben, Gewichtskraft nach unten)</li>
+      <li>vom gleichen Betrag (hier je 1,96 N)</li>
+      <li>am selben Körper, mit demselben Angriffspunkt</li>
+    </ul>
+    <p class="erklaerung">So steht es im Skript S. 9 b). In der Probe bringt jeder dieser Punkte etwas. Fehlt „gleicher Betrag“ oder „entgegengesetzt“, ist die Erläuterung unvollständig.</p>
+  </div>
+
+  <h2><span class="nr">5</span>Merkzettel</h2>
+  <div class="kasten">
+    <span class="titel">Merkzettel</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li>Alle Angaben zuerst in kg, m, s, m/s, N/m. km/h : 3,6.</li>
+      <li>E<sub>pot</sub> = m · g · h, E<sub>kin</sub> = ½ m v², E<sub>sp</sub> = ½ D s². 1 J = 1 N · m.</li>
+      <li>Welche Energieform? Kommt aufs Nullniveau an. Ruhe → E<sub>kin</sub> = 0. Auf dem Nullniveau → E<sub>pot</sub> = 0.</li>
+      <li>Energie wird nie vernichtet, nur umgewandelt (entwertet, meist zu E<sub>th</sub>).</li>
+      <li>Im Quadrat: Verdoppeln → vierfach. Umgekehrt: doppelte Energie → √2-fache Geschwindigkeit.</li>
+      <li>Ruhig hängende Feder: D · s = m · g (Kräftegleichgewicht).</li>
+    </ol>
+  </div>
+
+  <p class="klein"><strong>Zum Nachlesen:</strong> LEIFIphysik, <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/energieformen">Energieformen</a>, <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/kinetische-energie">Kinetische Energie</a>, <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/spannenergie">Spannenergie</a>, <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/energieerhaltung">Energieerhaltung</a>. Alles auf einer Seite: <a href="../reference/energie-spickzettel.html">Spickzettel Energie</a>. <strong>Weiter:</strong> <a href="0002-energie-bilanzieren.html">Lektion 2: Energie bilanzieren</a>.</p>
+
+  <div id="fortschritt"></div>
+
+  <div class="weiter">
+    <p><strong>Etwas unklar?</strong> Frag nach! Schreib deine Frage auf und gib sie deinen Eltern. Sie können sie an Claude weitergeben, und du bekommst eine Erklärung oder eine passende Übung.</p>
+  </div>
+</main>
+</body>
+</html>

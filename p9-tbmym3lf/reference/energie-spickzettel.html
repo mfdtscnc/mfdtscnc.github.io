@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Spickzettel – Energie (Physik 9, Kapitel 1)</title>
+<link rel="stylesheet" href="../assets/kurs.css">
+<style>
+  .zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; align-items: start; }
+  @media print {
+    body { font-size: 9pt; } h2 { margin-top: .8rem; padding-top: .3rem; } table { font-size: 8pt; }
+    .seite2 { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kurs"><a href="../index.html">Physik 9 · Kapitel 1: Energie</a> · Spickzettel</p>
+  <h1>Energie</h1>
+  <p class="untertitel">Das ganze Skript zu Kapitel 1 auf zwei Seiten: Formeln, Einheiten, das Lösungsschema und die Fallen.</p>
+
+  <h2>1 · Einheiten zuerst</h2>
+  <table class="tabelle">
+    <tr><th>Größe</th><th>Zeichen</th><th>SI-Einheit</th><th>Umrechnen</th></tr>
+    <tr><td>Masse</td><td>m</td><td>kg</td><td>1 t = 1000 kg · 1 g = 0,001 kg</td></tr>
+    <tr><td>Länge, Höhe, Weg</td><td>s, h</td><td>m</td><td>1 cm = 0,01 m · 1 dm = 0,1 m</td></tr>
+    <tr><td>Geschwindigkeit</td><td>v</td><td>m/s</td><td>km/h : 3,6 = m/s · 18 km/h = 5 m/s</td></tr>
+    <tr><td>Ortsfaktor</td><td>g</td><td>m/s² = N/kg</td><td>Erde 9,81 · Mond 1,68</td></tr>
+    <tr><td>Kraft</td><td>F</td><td>N = kg · m/s²</td><td>1 kN = 1000 N</td></tr>
+    <tr><td>Federhärte</td><td>D</td><td>N/m</td><td>1 N/cm = 100 N/m · 1 kN/dm = 10 000 N/m</td></tr>
+    <tr><td>Energie, Arbeit</td><td>E, W</td><td>J = N · m</td><td>1 kJ = 1000 J</td></tr>
+    <tr><td>Leistung</td><td>P</td><td>W = J/s</td><td>1 kW = 1000 W</td></tr>
+  </table>
+  <p class="klein">Vorsilben: n 10⁻⁹ · µ 10⁻⁶ · m 10⁻³ · k 10³ · M 10⁶ · G 10⁹. Runden mit Zehnerpotenz: 1 210 000 m = 1,21 · 10⁶ m.</p>
+
+  <h2>2 · Energieformen und Energieerhaltung</h2>
+  <div class="zwei">
+    <div>
+      <p><strong>Energie E</strong> ist eine Zustandsgröße: die Fähigkeit, Veränderungen hervorzurufen (Verformung, Beschleunigung …). [E] = 1 J.</p>
+      <p><strong>Mechanisch:</strong> Lageenergie E<sub>pot</sub> (Höhenenergie E<sub>H</sub>), kinetische Energie E<sub>kin</sub>, Spannenergie E<sub>sp</sub>. <strong>Weitere:</strong> chemische, thermische, elektrische, Strahlungs-, Kernenergie.</p>
+      <p><strong>Energieflussdiagramm:</strong> Form 1 → <em>Energiewandler</em> → Form 2, entwertete Energie (meist E<sub>th</sub>) als Pfeil nach unten.</p>
+    </div>
+    <div>
+      <p><strong>Energieerhaltungssatz:</strong> In einem abgeschlossenen System bleibt die Gesamtenergie erhalten. Energie kann nicht vernichtet und nicht aus dem Nichts erzeugt werden, nur umgewandelt.</p>
+      <p class="formel-block">E<sub>ges,1</sub> = E<sub>ges,2</sub> = E<sub>ges,3</sub></p>
+      <p class="klein">Nie „Energie geht verloren“ oder „wird verbraucht“, sondern „wird in thermische Energie umgewandelt / entwertet“.</p>
+    </div>
+  </div>
+
+  <h2>3 · Die Formeln</h2>
+  <table class="tabelle">
+    <tr><th>Was</th><th>Formel</th><th>Merke</th></tr>
+    <tr><td>Lageenergie</td><td>E<sub>pot</sub> = m · g · h</td><td>h über dem selbst gewählten Nullniveau</td></tr>
+    <tr><td>Kinetische Energie</td><td>E<sub>kin</sub> = ½ · m · v²</td><td>doppeltes v → vierfache E<sub>kin</sub></td></tr>
+    <tr><td>Spannenergie</td><td>E<sub>sp</sub> = ½ · D · s²</td><td>s = Auslenkung aus der Ruhelage</td></tr>
+    <tr><td>Hooke</td><td>F = D · s</td><td>D · s = m · g nur, wenn der Körper ruhig hängt</td></tr>
+    <tr><td>Gewichtskraft</td><td>F<sub>G</sub> = m · g</td><td></td></tr>
+    <tr><td>Fall aus Höhe h</td><td>v = √(2 · g · h)</td><td>doppelte Höhe → √2-fache Geschwindigkeit</td></tr>
+    <tr><td>Steighöhe bei v</td><td>h = v² : (2 · g)</td><td>halbe Geschwindigkeit → ein Viertel der Höhe</td></tr>
+    <tr><td>Arbeit</td><td>W = ΔE = E<sub>nachher</sub> − E<sub>vorher</sub></td><td>W &gt; 0: am System wird Arbeit verrichtet</td></tr>
+    <tr><td>Arbeit bei konstanter Kraft</td><td>W = F · s</td><td>F zeigt entlang des Weges</td></tr>
+    <tr><td>Hubarbeit</td><td>W<sub>H</sub> = m · g · Δh</td><td></td></tr>
+    <tr><td>Beschleunigungsarbeit</td><td>W<sub>B</sub> = ½ · m · (v<sub>n</sub>² − v<sub>v</sub>²)</td><td><strong>nicht</strong> ½ m (v<sub>n</sub> − v<sub>v</sub>)²</td></tr>
+    <tr><td>Reibungsarbeit</td><td>W<sub>R</sub> = E<sub>ohne Reibung</sub> − E<sub>tatsächlich</sub></td><td>mittlere Reibungskraft F<sub>R</sub> = W<sub>R</sub> : s</td></tr>
+    <tr><td>Leistung</td><td>P = ΔE : Δt = W : t</td><td>wie schnell sich die Energie ändert</td></tr>
+  </table>
+
+  <h2 class="seite2">4 · Energie bilanzieren in sieben Schritten</h2>
+  <ol>
+    <li><strong>Skizze</strong> mit Zuständen ①, ②, ③.</li>
+    <li><strong>Nullniveau</strong> festlegen und hinschreiben (am besten der tiefste Punkt).</li>
+    <li><strong>Energieformen</strong> pro Zustand: Ruhe → kein E<sub>kin</sub> · h = 0 → kein E<sub>pot</sub> · Feder entspannt → kein E<sub>sp</sub>.</li>
+    <li><strong>Energiegleichung</strong> E<sub>ges,1</sub> = E<sub>ges,2</sub>.</li>
+    <li><strong>Allgemein umstellen.</strong> m kürzt sich, wenn keine Spannenergie dabei ist.</li>
+    <li><strong>Einsetzen</strong> in SI-Einheiten.</li>
+    <li><strong>Runden</strong>, Einheit, Antwortsatz.</li>
+  </ol>
+  <p><strong>Mit Reibung:</strong> E<sub>ges,1</sub> = E<sub>ges,2</sub> + W<sub>R</sub>. Die Reibungsarbeit ist die Energie, die unterwegs in E<sub>th</sub> umgewandelt wurde.</p>
+
+  <h2>5 · Arbeit, Goldene Regel, Leistung</h2>
+  <div class="zwei">
+    <div>
+      <p><strong>Arbeit</strong> ist Energieübertrag: Wird einem System Energie zugeführt (E<sub>nachher</sub> &gt; E<sub>vorher</sub>), wird <em>an ihm</em> Arbeit verrichtet (W &gt; 0). Gibt es Energie ab, verrichtet <em>es</em> Arbeit an der Umgebung (W &lt; 0).</p>
+      <p><strong>Keine Arbeit</strong>, wenn sich die Energie nicht ändert: Hantel ruhig halten, Tasche auf ebenem Weg mit gleicher Geschwindigkeit tragen.</p>
+    </div>
+    <div>
+      <p><strong>Goldene Regel der Mechanik:</strong> Kraftwandler (schiefe Ebene, Flaschenzug, Hebel) sparen Kraft, aber keine Arbeit. Was man an Kraft spart, muss man an Weg zusetzen.</p>
+      <p class="formel-block">F<sub>G</sub> · Δh = F<sub>s</sub> · s</p>
+      <p><strong>Leistung:</strong> gleiche Arbeit in kürzerer Zeit = größere Leistung. 1 W = 1 J/s. „2000 W in einer Stunde verbraucht“ ist falsch: Watt ist Leistung, verbraucht (umgewandelt) wird Energie (kWh oder J).</p>
+    </div>
+  </div>
+
+  <h2>6 · Operatoren</h2>
+  <table class="tabelle">
+    <tr><td><strong>Gib an / Nenne</strong></td><td>nur das Ergebnis, ohne Begründung</td></tr>
+    <tr><td><strong>Berechne</strong></td><td>Ansatz, Formel, Einsetzen mit Einheiten, Ergebnis</td></tr>
+    <tr><td><strong>Leite her</strong></td><td>aus dem Energieansatz allgemein umstellen, ohne Zahlen</td></tr>
+    <tr><td><strong>Beschreibe</strong> die Energieumwandlungen</td><td>pro Stelle: welche Form wird in welche umgewandelt, Nullniveau nennen</td></tr>
+    <tr><td><strong>Erläutere</strong></td><td>Fachbegriff + an der konkreten Situation zeigen</td></tr>
+    <tr><td><strong>Beurteile</strong> (Tim behauptet …)</td><td>rechnen, dann klar sagen: stimmt / stimmt nicht, weil …</td></tr>
+  </table>
+
+  <p class="klein">Quellen: Skript Kapitel 1 und Aufgabenblätter. Zum Nachlesen: <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung">LEIFIphysik: Arbeit, Energie und Leistung</a>.</p>
+</main>
+</body>
+</html>

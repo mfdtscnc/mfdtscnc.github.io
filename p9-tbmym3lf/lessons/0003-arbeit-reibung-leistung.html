@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arbeit, Reibung, Leistung – Physik 9</title>
+<link rel="stylesheet" href="../assets/kurs.css">
+<script src="../assets/uebung.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="kurs"><a href="../index.html">Physik 9 · Kapitel 1: Energie</a> · Lektion 3 · ca. 45 Minuten</p>
+  <h1>Arbeit, Reibung, Leistung</h1>
+  <p class="untertitel">1.5 und 1.6 in einer Lektion. Dazu ein fester Rechen-Check, weil dir bisher die Punkte bei der Ausführung verloren gingen, nicht beim Verständnis.</p>
+
+  <div class="kasten rueckblick">
+    <span class="titel">Rückblick auf Lektion 1 und 2</span>
+    <p><strong>Das sitzt:</strong> Die Ansätze. Verdoppeln (vierfach, √2-fach), Kräftegleichgewicht, Looping mit h₁ − h₃, „m kürzt sich“ und vor allem der Bungee-Ansatz mit Energie statt D · s = m · g. In der Raketen-Aufgabe hast du Tim richtig mit der vierfachen Höhe widerlegt.</p>
+    <p><strong>Heute dran:</strong> Drei Dinge, die man aus deinen Zahlen genau zurückrechnen kann.</p>
+    <ul>
+      <li><strong>Quadrat vergessen:</strong> 9000 J = ½ · 1200 · 15 (statt 15²) und 81 m = ½ · 800 · 0,04 : … (statt 0,04²).</li>
+      <li><strong>Nicht umgerechnet:</strong> 1800 J mit s = 3 statt 0,03 m, 39,24 mit 200 g statt 0,2 kg, 2700 N/m mit 1 dm statt 0,1 m.</li>
+      <li><strong>Zwischenhöhe:</strong> Beim Ball in 4,0 m Höhe hast du mit 4,0 m gerechnet. Umgewandelt wurde aber nur der Höhenunterschied ab dem höchsten Punkt (2,5 m).</li>
+    </ul>
+  </div>
+
+  <h2><span class="nr">1</span>Der Rechen-Check</h2>
+  <div class="kasten merke">
+    <span class="titel">Vor und nach jeder Rechnung</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li><strong>Zeile „geg.“ nur in SI:</strong> m in kg, s und h in m, v in m/s, D in N/m. Erst diese Zeile, dann die Formel.</li>
+      <li><strong>Quadrat-Check:</strong> Steht ² in der Formel? Dann schreib die Klammer hin: (15 m/s)², (0,04 m)².</li>
+      <li><strong>Einheiten-Check am Ergebnis:</strong> Energie und Arbeit in J, Geschwindigkeit in m/s, Kraft in N, Leistung in W.</li>
+    </ol>
+  </div>
+  <p>Ab hier immer mit Einheit eingeben.</p>
+
+  <div class="aufgabe eingabe" data-id="R1" data-loesung="40 J" data-muster="^\s*(E\S*\s*=\s*)?40([,.]0+)?\s*J\s*$" data-hinweis="Mit Einheit. geg.: m = … kg, v = … m/s. Und dann das ² nicht vergessen.">
+    <p class="frage">Ein Ball (m = 800 g) fliegt mit 36 km/h. Berechne seine kinetische Energie.</p>
+    <p class="erklaerung">geg.: m = 0,8 kg, v = 36 : 3,6 = 10 m/s. E<sub>kin</sub> = ½ · 0,8 kg · (10 m/s)² = 0,4 · 100 J = <strong>40 J</strong>.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="R2" data-loesung="0,27 J" data-muster="^\s*(E\S*\s*=\s*)?0[,.]27\s*J\s*$" data-hinweis="Mit Einheit. D in N/m: 1 N/cm = 100 N/m. s in m. Dann quadrieren.">
+    <p class="frage">Eine Feder mit D = 1,5 N/cm wird um 6,0 cm gedehnt. Berechne die Spannenergie.</p>
+    <p class="erklaerung">geg.: D = 1,5 N : 0,01 m = 150 N/m, s = 0,06 m. E<sub>sp</sub> = ½ · 150 N/m · (0,06 m)² = 75 · 0,0036 J = <strong>0,27 J</strong>.</p>
+  </div>
+
+  <h2><span class="nr">2</span>Zwischenzustände</h2>
+  <div class="kasten">
+    <span class="titel">Prüffrage</span>
+    <p>„<strong>Welcher Höhenunterschied ist schon in kinetische Energie umgewandelt?</strong>“ Bei einem Fall von oben ist das die Strecke vom Start bis zur Stelle, nicht die Höhe der Stelle über dem Boden.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="Z1">
+    <p class="frage">Eine Kugel wird senkrecht nach oben geschossen. Welche mechanischen Energieformen hat sie im höchsten Punkt (Nullniveau: Abschusshöhe)?</p>
+    <div class="optionen">
+      <button data-richtig>nur Lageenergie, weil sie dort kurz ruht</button>
+      <button>Lageenergie und kinetische Energie zusammen</button>
+      <button>nur kinetische Energie, weil sie noch fliegt</button>
+      <button>gar keine, weil sie dort ihre Energie verliert</button>
+    </div>
+    <p class="erklaerung">Im Umkehrpunkt ist v = 0, also E<sub>kin</sub> = 0. In Lektion 1 (Pfeil) hattest du dort beide Formen. Anders wäre es bei einem schrägen Wurf: Dann fliegt der Körper oben noch waagerecht weiter.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="Z2" data-loesung="17,2 m/s" data-muster="^\s*(v\S*\s*=\s*)?17[,.](1[5-9]|2)\d*\s*m\s*/\s*s\s*$" data-hinweis="Mit Einheit. Prüffrage: Wie viele Meter ist der Stein schon gefallen?">
+    <p class="frage">Ein Stein fällt aus 20 m Höhe. Wie schnell ist er in 5,0 m Höhe über dem Boden?</p>
+    <p class="erklaerung">Gefallen ist er 20 m − 5 m = 15 m. v = √(2 · 9,81 m/s² · 15 m) ≈ <strong>17,2 m/s</strong>. Mit 5,0 m gerechnet käme 9,9 m/s heraus: Das wäre ein Stein, der aus 5 m fällt.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="Z3" data-loesung="13,5 m/s" data-muster="^\s*(v\S*\s*=\s*)?13[,.]5\d*\s*m\s*/\s*s\s*$" data-hinweis="Mit Einheit. Beim Abwurf hat der Ball E_kin UND E_pot (2,0 m über dem Boden). Unten ist alles E_kin.">
+    <p class="frage">Ein Ball wird aus 2,0 m Höhe mit 12 m/s senkrecht nach oben geworfen. Mit welcher Geschwindigkeit kommt er am Boden auf?</p>
+    <p class="erklaerung">Nullniveau Boden. ½ m v<sub>0</sub>² + m g h = ½ m v² → v = √(v<sub>0</sub>² + 2 g h) = √(144 + 39,24) m/s ≈ <strong>13,5 m/s</strong>. Das ist dieselbe Rechnung wie d) bei der Rakete (Balkon).</p>
+  </div>
+
+  <h2><span class="nr">3</span>Arbeit: W = ΔE</h2>
+  <div class="kasten merke">
+    <span class="titel">Arbeit (Skript S. 11–13)</span>
+    <p class="formel-block">W = ΔE = E<sub>nachher</sub> − E<sub>vorher</sub> &nbsp;&nbsp;·&nbsp;&nbsp; W = F · s (F konstant, entlang des Weges)</p>
+    <table class="tabelle">
+      <tr><td>Hubarbeit</td><td>W<sub>H</sub> = m · g · Δh</td></tr>
+      <tr><td>Beschleunigungsarbeit</td><td>W<sub>B</sub> = ½ · m · (v<sub>n</sub>² − v<sub>v</sub>²)</td></tr>
+      <tr><td>Reibungsarbeit</td><td>W<sub>R</sub> = Energie ohne Reibung − Energie tatsächlich, mittlere Reibungskraft F<sub>R</sub> = W<sub>R</sub> : s</td></tr>
+    </table>
+    <p class="klein">W &gt; 0: Am System wird Arbeit verrichtet (Energie kommt dazu). W &lt; 0: Das System verrichtet Arbeit (gibt Energie ab, z. B. beim Bremsen). Ändert sich die Energie nicht, wird keine Arbeit verrichtet.</p>
+  </div>
+
+  <div class="aufgabe zuordnen" data-id="W1" data-kategorien="Arbeit wird verrichtet|keine Arbeit">
+    <p class="frage">Wird im physikalischen Sinn Arbeit verrichtet? Denk an W = ΔE: Ändert sich die Energie des Gegenstands?</p>
+    <ul class="paare">
+      <li data-kategorie="keine Arbeit">Ein Gewichtheber hält die Hantel 5 s still über dem Kopf.</li>
+      <li data-kategorie="Arbeit wird verrichtet">Ein Junge trägt seinen Koffer die Treppe hoch.</li>
+      <li data-kategorie="keine Arbeit">Ein Kellner trägt ein Tablett waagerecht mit gleichbleibender Geschwindigkeit.</li>
+      <li data-kategorie="Arbeit wird verrichtet">Eine Radfahrerin bremst vor der Ampel bis zum Stillstand.</li>
+      <li data-kategorie="Arbeit wird verrichtet">Ein Kind spannt ein Gummiband.</li>
+    </ul>
+    <p class="erklaerung">Hantel halten: Höhe und Geschwindigkeit bleiben gleich, ΔE = 0. Tablett: ebenso. Koffer: Lageenergie nimmt zu (Hubarbeit). Bremsen: Dem Rad wird kinetische Energie entzogen, W &lt; 0. Gummiband: Spannenergie nimmt zu. Im Alltag „arbeitet“ der Gewichtheber trotzdem, aber das ist Umgangssprache. So fragt das Blatt 1.5 Aufg. 1 und Buch S. 33/1.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="W2" data-loesung="1,2 kJ" data-muster="^\s*(W\S*\s*=\s*)?(11[78]\d([,.]\d+)?\s*J|1[,.][12]\d*\s*kJ)\s*$" data-hinweis="Mit Einheit (J oder kJ).">
+    <p class="frage">Der Koffer wiegt 15 kg und wird 8,0 m hoch getragen. Berechne die Hubarbeit.</p>
+    <p class="erklaerung">W<sub>H</sub> = 15 kg · 9,81 m/s² · 8,0 m ≈ 1177 J ≈ <strong>1,2 kJ</strong>.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="W3">
+    <p class="frage">Ein Auto beschleunigt von v<sub>v</sub> auf v<sub>n</sub>. Welche Rechnung für die Beschleunigungsarbeit ist richtig?</p>
+    <div class="optionen">
+      <button data-richtig>½ · m · (v<sub>n</sub>² − v<sub>v</sub>²)</button>
+      <button>½ · m · (v<sub>n</sub> − v<sub>v</sub>)²</button>
+      <button>m · (v<sub>n</sub> − v<sub>v</sub>)</button>
+      <button>½ · m · v<sub>n</sub>² + ½ · m · v<sub>v</sub>²</button>
+    </div>
+    <p class="erklaerung">W = E<sub>kin,n</sub> − E<sub>kin,v</sub> = ½ m v<sub>n</sub>² − ½ m v<sub>v</sub>². Erst quadrieren, dann abziehen. (v<sub>n</sub> − v<sub>v</sub>)² ist etwas anderes, das hat dein Lehrer im Skript S. 12 extra rot markiert.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="W4" data-loesung="150 kJ" data-muster="^\s*(W\S*\s*=\s*)?(150\s?000([,.]0+)?\s*J|150([,.]0+)?\s*kJ)\s*$" data-hinweis="Mit Einheit. Beide Geschwindigkeiten in m/s, jede einzeln quadrieren.">
+    <p class="frage">Ein Auto (m = 1,0 t) beschleunigt von 36 km/h auf 72 km/h. Berechne die Beschleunigungsarbeit.</p>
+    <p class="erklaerung">geg.: m = 1000 kg, v<sub>v</sub> = 10 m/s, v<sub>n</sub> = 20 m/s. W<sub>B</sub> = ½ · 1000 kg · ((20 m/s)² − (10 m/s)²) = 500 · 300 J = <strong>150 kJ</strong>. Mit (20 − 10)² kämen nur 50 kJ heraus. Von 0 auf 36 km/h braucht es nur 50 kJ: Die zweiten 36 km/h kosten dreimal so viel wie die ersten.</p>
+  </div>
+
+  <div class="kasten">
+    <span class="titel">Situation: Rodeln</span>
+    <p>Ein Kind sitzt auf dem Schlitten (zusammen 40 kg) und fährt aus dem Stand einen Hang hinunter. Der Höhenunterschied beträgt 12 m, die Strecke 80 m. Unten ist der Schlitten 10 m/s schnell.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="W5" data-loesung="2,7 kJ" data-muster="^\s*(W\S*\s*=\s*)?(27\d\d([,.]\d+)?\s*J|2[,.][67]\d*\s*kJ)\s*$" data-hinweis="Mit Einheit. Erst: Wie viel Energie hat er oben? Dann: Wie viel hat er unten wirklich? Die Differenz ist W_R.">
+    <p class="frage">Berechne die Reibungsarbeit auf dem Weg nach unten.</p>
+    <p class="erklaerung">Oben: E<sub>pot</sub> = 40 kg · 9,81 m/s² · 12 m ≈ 4709 J. Unten: E<sub>kin</sub> = ½ · 40 kg · (10 m/s)² = 2000 J. W<sub>R</sub> = 4709 J − 2000 J ≈ <strong>2,7 kJ</strong>. Diese Energie wurde in thermische Energie umgewandelt.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="W6" data-loesung="34 N" data-muster="^\s*(F\S*\s*=\s*)?3[34]([,.]\d+)?\s*N\s*$" data-hinweis="Mit Einheit. W = F · s, nach F umstellen. s ist die Strecke entlang des Hangs.">
+    <p class="frage">Wie groß ist die mittlere Reibungskraft?</p>
+    <p class="erklaerung">F<sub>R</sub> = W<sub>R</sub> : s = 2709 J : 80 m ≈ <strong>34 N</strong>. Die Strecke ist der Weg entlang des Hangs (80 m), nicht die Höhe (12 m).</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="W7" data-loesung="240 N" data-muster="^\s*(F\S*\s*=\s*)?240([,.]0+)?\s*N\s*$" data-hinweis="Mit Einheit. Goldene Regel: F_G · Δh = F · s.">
+    <p class="frage">Ein Fass (F<sub>G</sub> = 800 N) wird über eine 4,0 m lange Rampe auf eine 1,2 m hohe Ladefläche gerollt. Welche Kraft ist entlang der Rampe nötig (ohne Reibung)?</p>
+    <p class="erklaerung">Goldene Regel: F<sub>G</sub> · Δh = F · s → F = 800 N · 1,2 m : 4,0 m = <strong>240 N</strong>. Die Arbeit ist in beiden Fällen 960 J.</p>
+  </div>
+
+  <div class="aufgabe selbst" data-id="W8" data-mindestens="3">
+    <p class="frage">Begründe mithilfe von W = F · s, dass man mit der Rampe zwar Kraft, aber keine Arbeit spart. Schreib erst, dann hake ab.</p>
+    <ul class="kernpunkte">
+      <li>Die Kraft entlang der Rampe ist kleiner als F<sub>G</sub>.</li>
+      <li>Dafür ist der Weg s länger als die Höhe Δh.</li>
+      <li>Das Produkt F · s bleibt gleich (F<sub>G</sub> · Δh = F · s).</li>
+      <li>Die Lageenergie nimmt in beiden Fällen um denselben Betrag m · g · Δh zu, also ist W gleich.</li>
+    </ul>
+    <p class="erklaerung">Kurz: „Was man an Kraft spart, muss man an Weg zusetzen.“ (Goldene Regel, Arbeitsblatt 1.5, Aufg. 3c)</p>
+  </div>
+
+  <h2><span class="nr">4</span>Leistung: P = W : t</h2>
+  <div class="kasten merke">
+    <span class="titel">Leistung (Skript S. 14)</span>
+    <p class="formel-block">P = ΔE : Δt = W : t &nbsp;&nbsp;·&nbsp;&nbsp; [P] = 1 J/s = 1 W</p>
+    <p class="klein">Leistung sagt, <strong>wie schnell</strong> sich die Energie ändert. Gleiche Arbeit in halber Zeit = doppelte Leistung. Watt ist keine Energie: Ein 2000-W-Gerät wandelt in einer Stunde 2 kWh um.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="L1" data-loesung="2,9 kW" data-muster="^\s*(P\S*\s*=\s*)?(29\d\d([,.]\d+)?\s*W|2[,.]9\d*\s*kW)\s*$" data-hinweis="Mit Einheit (W oder kW). Erst die Hubarbeit, dann durch die Zeit.">
+    <p class="frage">Ein Kran hebt eine Last von 500 kg in 20 s um 12 m an. Berechne seine mechanische Leistung.</p>
+    <p class="erklaerung">W = 500 kg · 9,81 m/s² · 12 m = 58 860 J. P = 58 860 J : 20 s ≈ 2943 W ≈ <strong>2,9 kW</strong>.</p>
+  </div>
+
+  <div class="aufgabe eingabe" data-id="L2" data-loesung="368 W" data-muster="^\s*(P\S*\s*=\s*)?(36[78]([,.]\d+)?\s*W|0[,.]37\d*\s*kW)\s*$" data-hinweis="Mit Einheit. Höhe in m, Zeit in s.">
+    <p class="frage">Ein Schüler (50 kg) rennt eine Treppe mit 3,0 m Höhenunterschied in 4,0 s hoch. Welche Leistung erbringt er mindestens?</p>
+    <p class="erklaerung">P = m · g · Δh : t = 50 kg · 9,81 m/s² · 3,0 m : 4,0 s ≈ <strong>368 W</strong>. „Mindestens“, weil er dabei auch beschleunigt und Wärme abgibt.</p>
+  </div>
+
+  <div class="aufgabe mc" data-id="L3">
+    <p class="frage">„Mein Föhn verbraucht 1800 Watt.“ Welche Formulierung ist physikalisch korrekt?</p>
+    <div class="optionen">
+      <button data-richtig>Der Föhn hat eine Leistung von 1800 W.</button>
+      <button>Der Föhn verbraucht 1800 W an Energie.</button>
+      <button>Der Föhn erzeugt in jeder Stunde 1800 W.</button>
+      <button>Der Föhn vernichtet pro Stunde 1800 J.</button>
+    </div>
+    <p class="erklaerung">Watt ist die Einheit der Leistung. Energie wird nicht verbraucht, erzeugt oder vernichtet, sondern umgewandelt: Der Föhn wandelt pro Sekunde 1800 J elektrische Energie in thermische und kinetische Energie um. So fragt das Blatt 1.6, Aufg. 2 und Buch S. 37/4.</p>
+  </div>
+
+  <h2><span class="nr">5</span>Probe-Aufgabe auf Papier</h2>
+  <p>Das ist die Achterbahn von Skript S. 13, die bei dir noch leer ist, mit zwei Teilaufgaben mehr. 15 Minuten, mit geg.-Zeile und Rechen-Check.</p>
+  <div class="kasten">
+    <span class="titel">Aufgabe: Achterbahn</span>
+    <p>Ein Achterbahnwagen (m = 1500 kg) fährt aus dem Stillstand von Punkt A den 75 m hohen Hang hinab bis zum tiefsten Punkt B. Der Weg entlang der Schienen ist 105 m lang.</p>
+    <ul class="aufgabe-text">
+      <li><b>a)</b> Berechne, welche Geschwindigkeit der Wagen bei B höchstens erreichen kann. Gib sie auch in km/h an.</li>
+      <li><b>b)</b> Tatsächlich erreicht er bei B nur 100 km/h. Berechne die Reibungsarbeit von A nach B.</li>
+      <li><b>c)</b> Berechne die mittlere Reibungskraft.</li>
+      <li><b>d)</b> Vorher zieht ein Motor den Wagen in 50 s auf die Höhe von A. Berechne die mechanische Leistung des Motors (Reibung beim Hochziehen vernachlässigen).</li>
+    </ul>
+  </div>
+
+  <div class="aufgabe papier" data-id="P1" data-mindestens="7">
+    <p class="frage">Vergleiche mit der Musterlösung und hake ehrlich ab.</p>
+    <div class="musterloesung">
+      <p>geg.: m = 1500 kg, h = 75 m, s = 105 m, v<sub>B</sub> = 100 km/h = 27,8 m/s, t = 50 s. Nullniveau: Punkt B.</p>
+      <p><strong>a)</strong> E<sub>pot,A</sub> = E<sub>kin,B</sub> → v<sub>B</sub> = √(2 · g · h) = √(2 · 9,81 m/s² · 75 m) ≈ <strong>38 m/s ≈ 138 km/h</strong>.</p>
+      <p><strong>b)</strong></p>
+      <ul class="rechnung">
+        <li>E<sub>pot,A</sub> = 1500 kg · 9,81 m/s² · 75 m ≈ 1 103 600 J</li>
+        <li>E<sub>kin,B</sub> = ½ · 1500 kg · (27,8 m/s)² ≈ 578 700 J</li>
+        <li>W<sub>R</sub> = E<sub>pot,A</sub> − E<sub>kin,B</sub> ≈ <strong>525 kJ</strong> (in thermische Energie umgewandelt)</li>
+      </ul>
+      <p><strong>c)</strong> F<sub>R</sub> = W<sub>R</sub> : s = 525 000 J : 105 m ≈ <strong>5,0 kN</strong>.</p>
+      <p><strong>d)</strong> W = m · g · h ≈ 1 103 600 J. P = W : t ≈ 1 103 600 J : 50 s ≈ <strong>22 kW</strong>.</p>
+    </div>
+    <ul class="kernpunkte">
+      <li>geg.-Zeile in SI, 100 km/h = 27,8 m/s</li>
+      <li>a) Ansatz E<sub>pot</sub> = E<sub>kin</sub>, v ≈ 38 m/s</li>
+      <li>a) in km/h umgerechnet: ≈ 138 km/h</li>
+      <li>b) E<sub>kin,B</sub> mit (27,8 m/s)², also quadriert</li>
+      <li>b) W<sub>R</sub> als Differenz, ≈ 525 kJ</li>
+      <li>c) durch die Schienenlänge 105 m geteilt, F<sub>R</sub> ≈ 5,0 kN</li>
+      <li>d) P = W : t ≈ 22 kW</li>
+      <li>Jedes Ergebnis mit richtiger Einheit (J, m/s, N, W)</li>
+    </ul>
+  </div>
+
+  <h2><span class="nr">6</span>Merkzettel</h2>
+  <div class="kasten">
+    <span class="titel">Merkzettel</span>
+    <ol class="rechnung" style="list-style: decimal; padding-left: 1.2rem;">
+      <li>Zeile „geg.“ in SI. Quadrat-Klammer hinschreiben. Einheit am Ergebnis prüfen.</li>
+      <li>Zwischenhöhe: Nur der Höhenunterschied ab dem Start ist in E<sub>kin</sub> umgewandelt.</li>
+      <li>W = ΔE. Keine Energieänderung → keine Arbeit.</li>
+      <li>W<sub>B</sub> = ½ m (v<sub>n</sub>² − v<sub>v</sub>²), nicht (v<sub>n</sub> − v<sub>v</sub>)².</li>
+      <li>W<sub>R</sub> = Energie ohne Reibung − Energie tatsächlich. F<sub>R</sub> = W<sub>R</sub> : Weglänge.</li>
+      <li>Goldene Regel: F<sub>G</sub> · Δh = F · s. Kraft sparen ja, Arbeit sparen nein.</li>
+      <li>P = W : t in W. Energie wird umgewandelt, nicht verbraucht.</li>
+    </ol>
+  </div>
+
+  <p class="klein"><strong>Mit Lösung zum Selbstkontrollieren:</strong> im Buch (Fokus Physik 9) S. 39, „Testaufgaben“ 5 (Arbeiter und Kran) und 9 (Schlitten), Lösungen S. 233. <strong>Zum Nachlesen:</strong> LEIFIphysik, <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/arbeit-als-energieuebertrag">Arbeit als Energieübertrag</a>, <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/goldene-regel-der-mechanik">Goldene Regel der Mechanik</a>, <a href="https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/leistung">Leistung</a>. Alles auf einer Seite: <a href="../reference/energie-spickzettel.html">Spickzettel Energie</a>. Vorher: <a href="0002-energie-bilanzieren.html">Lektion 2</a>. Danach: <a href="0004-probe-test.html">Probe-Test</a>.</p>
+
+  <div id="fortschritt"></div>
+
+  <div class="weiter">
+    <p><strong>Etwas unklar?</strong> Frag nach! Schreib deine Frage auf und gib sie deinen Eltern. Sie können sie an Claude weitergeben, und du bekommst eine Erklärung oder eine passende Übung.</p>
+  </div>
+</main>
+</body>
+</html>
